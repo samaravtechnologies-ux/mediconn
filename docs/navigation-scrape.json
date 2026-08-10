@@ -1,0 +1,676 @@
+{
+  "source": "Wayback Machine snapshot \u2014 20 Jan 2025",
+  "site": "https://www.medicongroupindia.com/",
+  "homepage_page_id": 4074,
+  "navigation": {
+    "desktop_main_menu": {
+      "menu_id": "nav_menu17",
+      "location": "Header \u2014 desktop primary nav",
+      "items": [
+        {
+          "id": "",
+          "label": "Home",
+          "url": "https://www.medicongroupindia.com/",
+          "children": []
+        },
+        {
+          "id": "",
+          "label": "About Medicon",
+          "url": "https://www.medicongroupindia.com/about-medicon/",
+          "children": []
+        },
+        {
+          "id": "",
+          "label": "Solutions",
+          "url": "#",
+          "children": [
+            {
+              "id": "",
+              "label": "TPA Desk Management",
+              "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Empanelment",
+              "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Payment Recovery",
+              "url": "https://www.medicongroupindia.com/payment-recovery/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Claim & Debt Management",
+              "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Corporate Health Management",
+              "url": "https://www.medicongroupindia.com/corporate-health-management/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "",
+          "label": "Consultations",
+          "url": "#",
+          "children": [
+            {
+              "id": "",
+              "label": "Hospital Performance Transformation",
+              "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Accreditation",
+              "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Business Development",
+              "url": "https://www.medicongroupindia.com/hospital-business-development/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Medico Legal Consultation",
+              "url": "https://www.medicongroupindia.com/medico-legal/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Recruitment",
+              "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "",
+          "label": "Contact Us",
+          "url": "https://www.medicongroupindia.com/contact-2/",
+          "children": []
+        }
+      ]
+    },
+    "mobile_main_menu": {
+      "menu_id": "mobile_main_menu",
+      "location": "Mobile slide-out menu",
+      "items": [
+        {
+          "id": "menu-item-6304",
+          "label": "Home",
+          "url": "https://www.medicongroupindia.com/",
+          "children": []
+        },
+        {
+          "id": "menu-item-5535",
+          "label": "About Medicon",
+          "url": "https://www.medicongroupindia.com/about-medicon/",
+          "children": []
+        },
+        {
+          "id": "menu-item-6900",
+          "label": "Solutions",
+          "url": "#",
+          "children": [
+            {
+              "id": "menu-item-6901",
+              "label": "TPA Desk Management",
+              "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7083",
+              "label": "Hospital Empanelment",
+              "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7126",
+              "label": "Payment Recovery",
+              "url": "https://www.medicongroupindia.com/payment-recovery/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7127",
+              "label": "Claim & Debt Management",
+              "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7124",
+              "label": "Corporate Health Management",
+              "url": "https://www.medicongroupindia.com/corporate-health-management/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "menu-item-7190",
+          "label": "Consultations",
+          "url": "#",
+          "children": [
+            {
+              "id": "menu-item-7362",
+              "label": "Hospital Performance Transformation",
+              "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7289",
+              "label": "Hospital Accreditation",
+              "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7329",
+              "label": "Hospital Business Development",
+              "url": "https://www.medicongroupindia.com/hospital-business-development/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7125",
+              "label": "Medico Legal Consultation",
+              "url": "https://www.medicongroupindia.com/medico-legal/",
+              "children": []
+            },
+            {
+              "id": "menu-item-7258",
+              "label": "Hospital Recruitment",
+              "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "menu-item-5881",
+          "label": "Contact Us",
+          "url": "https://www.medicongroupindia.com/contact-2/",
+          "children": []
+        }
+      ]
+    },
+    "footer_or_secondary": {
+      "menu_id": "nav_menu13",
+      "location": "Secondary / footer-related nav",
+      "items": [
+        {
+          "id": "",
+          "label": "Home",
+          "url": "https://www.medicongroupindia.com/",
+          "children": []
+        },
+        {
+          "id": "",
+          "label": "About Medicon",
+          "url": "https://www.medicongroupindia.com/about-medicon/",
+          "children": []
+        },
+        {
+          "id": "",
+          "label": "Solutions",
+          "url": "#",
+          "children": [
+            {
+              "id": "",
+              "label": "TPA Desk Management",
+              "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Empanelment",
+              "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Payment Recovery",
+              "url": "https://www.medicongroupindia.com/payment-recovery/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Claim & Debt Management",
+              "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Corporate Health Management",
+              "url": "https://www.medicongroupindia.com/corporate-health-management/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "",
+          "label": "Consultations",
+          "url": "#",
+          "children": [
+            {
+              "id": "",
+              "label": "Hospital Performance Transformation",
+              "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Accreditation",
+              "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Business Development",
+              "url": "https://www.medicongroupindia.com/hospital-business-development/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Medico Legal Consultation",
+              "url": "https://www.medicongroupindia.com/medico-legal/",
+              "children": []
+            },
+            {
+              "id": "",
+              "label": "Hospital Recruitment",
+              "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+              "children": []
+            }
+          ]
+        },
+        {
+          "id": "",
+          "label": "Contact Us",
+          "url": "https://www.medicongroupindia.com/contact-2/",
+          "children": []
+        }
+      ]
+    }
+  },
+  "header_utility_and_contacts": [
+    {
+      "label": "+91-7777000560",
+      "url": "tel:+917777000560"
+    },
+    {
+      "label": "corpoffice@medicongroupindia.com",
+      "url": "mailto:corpoffice@medicongroupindia.com"
+    },
+    {
+      "label": "prashant@medicongroupindia.com",
+      "url": "mailto:prashant@medicongroupindia.com"
+    },
+    {
+      "label": "Hospital Login",
+      "url": "https://digiclaim.in/"
+    },
+    {
+      "label": "Hospital Login (legacy)",
+      "url": "http://65.0.235.150/"
+    },
+    {
+      "label": "FAQ",
+      "url": "https://www.medicongroupindia.com/faq/"
+    }
+  ],
+  "footer_links": [
+    {
+      "label": "FAQ",
+      "url": "https://www.medicongroupindia.com/faq/"
+    },
+    {
+      "label": "+91-7777000560",
+      "url": "tel:+917777000560"
+    },
+    {
+      "label": "corpoffice@medicongroupindia.com",
+      "url": "mailto:corpoffice@medicongroupindia.com"
+    },
+    {
+      "label": "prashant@medicongroupindia.com",
+      "url": "mailto:prashant@medicongroupindia.com"
+    }
+  ],
+  "social_links": [
+    {
+      "label": "Instagram",
+      "url": "https://www.instagram.com/medicongroupofficial/"
+    },
+    {
+      "label": "Facebook",
+      "url": "https://www.facebook.com/medicongroupofficial"
+    },
+    {
+      "label": "LinkedIn",
+      "url": "https://www.linkedin.com/company/mediconconsultants/"
+    }
+  ],
+  "flat_index": [
+    {
+      "menu": "desktop_main_menu",
+      "path": "Home",
+      "label": "Home",
+      "url": "https://www.medicongroupindia.com/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "About Medicon",
+      "label": "About Medicon",
+      "url": "https://www.medicongroupindia.com/about-medicon/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions",
+      "label": "Solutions",
+      "url": "#",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions > TPA Desk Management",
+      "label": "TPA Desk Management",
+      "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions > Hospital Empanelment",
+      "label": "Hospital Empanelment",
+      "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions > Payment Recovery",
+      "label": "Payment Recovery",
+      "url": "https://www.medicongroupindia.com/payment-recovery/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions > Claim & Debt Management",
+      "label": "Claim & Debt Management",
+      "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Solutions > Corporate Health Management",
+      "label": "Corporate Health Management",
+      "url": "https://www.medicongroupindia.com/corporate-health-management/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations",
+      "label": "Consultations",
+      "url": "#",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations > Hospital Performance Transformation",
+      "label": "Hospital Performance Transformation",
+      "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations > Hospital Accreditation",
+      "label": "Hospital Accreditation",
+      "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations > Hospital Business Development",
+      "label": "Hospital Business Development",
+      "url": "https://www.medicongroupindia.com/hospital-business-development/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations > Medico Legal Consultation",
+      "label": "Medico Legal Consultation",
+      "url": "https://www.medicongroupindia.com/medico-legal/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Consultations > Hospital Recruitment",
+      "label": "Hospital Recruitment",
+      "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+      "id": ""
+    },
+    {
+      "menu": "desktop_main_menu",
+      "path": "Contact Us",
+      "label": "Contact Us",
+      "url": "https://www.medicongroupindia.com/contact-2/",
+      "id": ""
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Home",
+      "label": "Home",
+      "url": "https://www.medicongroupindia.com/",
+      "id": "menu-item-6304"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "About Medicon",
+      "label": "About Medicon",
+      "url": "https://www.medicongroupindia.com/about-medicon/",
+      "id": "menu-item-5535"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions",
+      "label": "Solutions",
+      "url": "#",
+      "id": "menu-item-6900"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions > TPA Desk Management",
+      "label": "TPA Desk Management",
+      "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+      "id": "menu-item-6901"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions > Hospital Empanelment",
+      "label": "Hospital Empanelment",
+      "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+      "id": "menu-item-7083"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions > Payment Recovery",
+      "label": "Payment Recovery",
+      "url": "https://www.medicongroupindia.com/payment-recovery/",
+      "id": "menu-item-7126"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions > Claim & Debt Management",
+      "label": "Claim & Debt Management",
+      "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+      "id": "menu-item-7127"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Solutions > Corporate Health Management",
+      "label": "Corporate Health Management",
+      "url": "https://www.medicongroupindia.com/corporate-health-management/",
+      "id": "menu-item-7124"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations",
+      "label": "Consultations",
+      "url": "#",
+      "id": "menu-item-7190"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations > Hospital Performance Transformation",
+      "label": "Hospital Performance Transformation",
+      "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+      "id": "menu-item-7362"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations > Hospital Accreditation",
+      "label": "Hospital Accreditation",
+      "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+      "id": "menu-item-7289"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations > Hospital Business Development",
+      "label": "Hospital Business Development",
+      "url": "https://www.medicongroupindia.com/hospital-business-development/",
+      "id": "menu-item-7329"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations > Medico Legal Consultation",
+      "label": "Medico Legal Consultation",
+      "url": "https://www.medicongroupindia.com/medico-legal/",
+      "id": "menu-item-7125"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Consultations > Hospital Recruitment",
+      "label": "Hospital Recruitment",
+      "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+      "id": "menu-item-7258"
+    },
+    {
+      "menu": "mobile_main_menu",
+      "path": "Contact Us",
+      "label": "Contact Us",
+      "url": "https://www.medicongroupindia.com/contact-2/",
+      "id": "menu-item-5881"
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Home",
+      "label": "Home",
+      "url": "https://www.medicongroupindia.com/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "About Medicon",
+      "label": "About Medicon",
+      "url": "https://www.medicongroupindia.com/about-medicon/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions",
+      "label": "Solutions",
+      "url": "#",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions > TPA Desk Management",
+      "label": "TPA Desk Management",
+      "url": "https://www.medicongroupindia.com/tpa-desk-management/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions > Hospital Empanelment",
+      "label": "Hospital Empanelment",
+      "url": "https://www.medicongroupindia.com/hospital-empanelment/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions > Payment Recovery",
+      "label": "Payment Recovery",
+      "url": "https://www.medicongroupindia.com/payment-recovery/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions > Claim & Debt Management",
+      "label": "Claim & Debt Management",
+      "url": "https://www.medicongroupindia.com/claim-and-debt-management/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Solutions > Corporate Health Management",
+      "label": "Corporate Health Management",
+      "url": "https://www.medicongroupindia.com/corporate-health-management/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations",
+      "label": "Consultations",
+      "url": "#",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations > Hospital Performance Transformation",
+      "label": "Hospital Performance Transformation",
+      "url": "https://www.medicongroupindia.com/hospital-performance-transformation/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations > Hospital Accreditation",
+      "label": "Hospital Accreditation",
+      "url": "https://www.medicongroupindia.com/hospital-accreditation-consulting/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations > Hospital Business Development",
+      "label": "Hospital Business Development",
+      "url": "https://www.medicongroupindia.com/hospital-business-development/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations > Medico Legal Consultation",
+      "label": "Medico Legal Consultation",
+      "url": "https://www.medicongroupindia.com/medico-legal/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Consultations > Hospital Recruitment",
+      "label": "Hospital Recruitment",
+      "url": "https://www.medicongroupindia.com/hospital-recruitment/",
+      "id": ""
+    },
+    {
+      "menu": "footer_or_secondary",
+      "path": "Contact Us",
+      "label": "Contact Us",
+      "url": "https://www.medicongroupindia.com/contact-2/",
+      "id": ""
+    }
+  ]
+}
