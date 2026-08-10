@@ -1,0 +1,233 @@
+
+---Downloaded files---
+The import files for: Demo 1 were successfully downloaded!
+Initial max execution time = 2000
+Files info:
+Site URL = http://medicongroup.in
+Data file = /home/purshotj/medicongroup.in/wp-content/themes/avante/data/demos/demo1/demo.xml
+Widget file = not defined!
+Customizer file = /home/purshotj/medicongroup.in/wp-content/themes/avante/data/demos/demo1/demo.dat
+Redux files:
+not defined!
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+------
+New AJAX call!
+[WARNING] Failed to import product_cat Bed Room
+[WARNING] Failed to import product_tag chair
+[WARNING] Failed to import product_tag cotton
+[WARNING] Failed to import bsf_custom_fonts Gilroy-ExtraBold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Bold
+[WARNING] Failed to import bsf_custom_fonts GlacialIndifference-Regular
+[WARNING] Failed to import product_cat Kitchen
+[WARNING] Failed to import product_cat Living Room
+[WARNING] Failed to import product_tag natural
+[WARNING] Failed to import product_tag plastic
+[WARNING] Failed to import product_tag soft
+[WARNING] Failed to import product_tag stool
+[WARNING] Failed to import product_tag table
+[WARNING] Failed to import product_tag wood
+
+
+---Importing customizer settings---
+Customizer settings import finished!
+
+---pt-ocdi/after_import---
+
