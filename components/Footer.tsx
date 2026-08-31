@@ -1,3 +1,4 @@
+import Image from "next/image";
 import Link from "next/link";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
 
@@ -67,12 +68,16 @@ export default function Footer() {
         <div>
           <Link
             href="/"
-            className="inline-flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+            aria-label="Medicon Group — home"
+            className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
           >
-            <span className="font-display flex size-11 items-center justify-center rounded-full bg-accent text-lg font-semibold text-white">
-              M
-            </span>
-            <span className="font-display text-lg font-semibold">Medicon Group</span>
+            <Image
+              src="/brand/medicon-logo-white.png"
+              alt="Medicon Group"
+              width={504}
+              height={256}
+              className="h-13 w-auto"
+            />
           </Link>
           <p className="mt-5 text-sm leading-7 text-white/70">
             A Unit of Medi Consultant Pvt. Ltd. Taking care of your

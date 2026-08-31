@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, LogIn, Mail, Menu, Phone, X } from "lucide-react";
@@ -145,17 +146,17 @@ export default function Header() {
       <div className="mx-auto flex max-w-350 items-center justify-between gap-5 px-5 py-4 sm:px-8">
         <Link
           href="/"
-          className="flex items-center gap-3 rounded-full focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
+          aria-label="Medicon Group — home"
+          className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
         >
-          <span className="font-display flex size-11 items-center justify-center rounded-full bg-accent text-lg font-semibold text-white">
-            M
-          </span>
-          <span className="leading-tight">
-            <span className="font-display block text-lg font-semibold text-ink">
-              Medicon Group
-            </span>
-            <span className="block text-xs text-ink-muted">Simplifying Claims</span>
-          </span>
+          <Image
+            src="/brand/medicon-logo.png"
+            alt="Medicon Group"
+            width={504}
+            height={256}
+            priority
+            className="h-11 w-auto sm:h-13"
+          />
         </Link>
 
         <nav aria-label="Primary" className="hidden lg:block">
