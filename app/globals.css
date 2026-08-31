@@ -1,0 +1,101 @@
+@import "tailwindcss";
+
+:root {
+  /* Warm paper base keeps the page from reading cold/corporate */
+  --background: #fbf9f6;
+  --paper: #ffffff;
+  --sand: #f4eee5;
+  --sand-deep: #ece3d6;
+  --mist: #edf3f4;
+
+  --ink: #12303a;
+  --ink-soft: #3f565f;
+  --ink-muted: #6b7f87;
+
+  --accent: #0e7490;
+  --accent-dark: #0b5c73;
+  --on-accent: #ffffff;
+
+  --warm: #c2703c;
+  --warm-soft: #f0d9c6;
+
+  --border: #e6ded1;
+  --border-strong: #d6cabb;
+  --ring: #0e7490;
+
+  --foreground: var(--ink);
+  --card: var(--paper);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-paper: var(--paper);
+  --color-sand: var(--sand);
+  --color-sand-deep: var(--sand-deep);
+  --color-mist: var(--mist);
+
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+
+  --color-accent: var(--accent);
+  --color-accent-dark: var(--accent-dark);
+  --color-on-accent: var(--on-accent);
+
+  --color-warm: var(--warm);
+  --color-warm-soft: var(--warm-soft);
+
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-ring: var(--ring);
+
+  --color-foreground: var(--foreground);
+  --color-card: var(--card);
+
+  --font-sans: var(--font-noto-sans);
+  --font-display: var(--font-figtree);
+
+  --radius-card: 14px;
+  --shadow-soft: 0 1px 2px rgba(18, 48, 58, 0.04), 0 18px 40px -28px rgba(18, 48, 58, 0.28);
+  --shadow-lift: 0 2px 4px rgba(18, 48, 58, 0.05), 0 26px 50px -30px rgba(18, 48, 58, 0.35);
+}
+
+body {
+  background: var(--background);
+  color: var(--ink);
+  font-family: var(--font-noto-sans), system-ui, sans-serif;
+  font-size: 1rem;
+  line-height: 1.68;
+  letter-spacing: -0.006em;
+  text-rendering: optimizeLegibility;
+}
+
+::selection {
+  background: var(--warm-soft);
+  color: var(--ink);
+}
+
+.font-display {
+  font-family: var(--font-figtree), system-ui, sans-serif;
+  letter-spacing: -0.03em;
+  text-wrap: balance;
+}
+
+/* Small section label: warm and readable rather than hard corporate all-caps */
+.eyebrow {
+  font-size: 0.8125rem;
+  font-weight: 700;
+  letter-spacing: 0.02em;
+  color: var(--accent);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

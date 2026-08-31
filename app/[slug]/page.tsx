@@ -1,0 +1,131 @@
+import type { ReactNode } from "react";
+import { notFound } from "next/navigation";
+import type { Metadata } from "next";
+import PageHero from "@/components/PageHero";
+import RelatedServices from "@/components/RelatedServices";
+import {
+  ChecklistSection,
+  CtaBand,
+  FeatureGrid,
+  LongformSection,
+  ProcessSteps,
+  SectionIntro,
+  type Tone,
+} from "@/components/PageSections";
+import { SERVICE_PAGES, categoryHref, getServicePage } from "@/lib/service-pages";
+
+export const dynamicParams = false;
+
+export function generateStaticParams() {
+  return SERVICE_PAGES.map((page) => ({ slug: page.slug }));
+}
+
+export async function generateMetadata({
+  params,
+}: PageProps<"/[slug]">): Promise<Metadata> {
+  const { slug } = await params;
+  const page = getServicePage(slug);
+  if (!page) return {};
+
+  return { title: page.eyebrow, description: page.lede };
+}
+
+export default async function ServicePageRoute({ params }: PageProps<"/[slug]">) {
+  const { slug } = await params;
+  const page = getServicePage(slug);
+  if (!page) notFound();
+
+  // The hero is sand, so content bands start on paper and alternate from there.
+  // Building the list first means a page missing a section never ends up with
+  // two same-coloured bands touching.
+  const sections: ((tone: Tone) => ReactNode)[] = [];
+
+  if (page.intro) {
+    const intro = page.intro;
+    sections.push((tone) => (
+      <SectionIntro
+        key="intro"
+        tone={tone}
+        eyebrow={intro.eyebrow}
+        heading={intro.heading}
+        body={intro.body}
+        bullets={intro.bullets}
+      />
+    ));
+  }
+
+  if (page.features) {
+    const features = page.features;
+    sections.push((tone) => (
+      <FeatureGrid
+        key="features"
+        tone={tone}
+        eyebrow={features.eyebrow}
+        heading={features.heading}
+        items={features.items}
+        columns={features.columns}
+      />
+    ));
+  }
+
+  if (page.checklist) {
+    const checklist = page.checklist;
+    sections.push((tone) => (
+      <ChecklistSection
+        key="checklist"
+        tone={tone}
+        eyebrow={checklist.eyebrow}
+        heading={checklist.heading}
+        items={checklist.items}
+      />
+    ));
+  }
+
+  if (page.longform) {
+    const longform = page.longform;
+    sections.push((tone) => (
+      <LongformSection
+        key="longform"
+        tone={tone}
+        eyebrow={longform.eyebrow}
+        heading={longform.heading}
+        blocks={longform.blocks}
+      />
+    ));
+  }
+
+  if (page.process) {
+    const process = page.process;
+    sections.push((tone) => (
+      <ProcessSteps
+        key="process"
+        tone={tone}
+        eyebrow={process.eyebrow}
+        heading={process.heading}
+        steps={process.steps}
+      />
+    ));
+  }
+
+  return (
+    <>
+      <PageHero
+        eyebrow={page.eyebrow}
+        title={page.title}
+        lede={page.lede}
+        image={page.image}
+        imageAlt={page.imageAlt}
+        breadcrumbs={[
+          { label: page.category, href: categoryHref(page.category) },
+          { label: page.eyebrow },
+        ]}
+      />
+
+      {sections.map((render, i) => render(i % 2 === 0 ? "paper" : "sand"))}
+
+      <CtaBand heading={page.ctaHeading} />
+
+      <RelatedServices currentSlug={page.slug} />
+    </>
+  );
+}
