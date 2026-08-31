@@ -72,10 +72,11 @@ export default function Footer() {
             className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
           >
             <Image
-              src="/brand/medicon-logo-white.png"
+              src="/brand/medicon-logo-white.svg"
               alt="Medicon Group"
               width={504}
               height={256}
+              unoptimized
               className="h-13 w-auto"
             />
           </Link>
