@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { ChevronRight } from "lucide-react";
+import ArticleCard from "@/components/ArticleCard";
 import { CtaBand } from "@/components/PageSections";
 import { ARTICLES, getArticle } from "@/lib/articles";
 
@@ -32,10 +33,13 @@ function ArticleBody({ blocks }: { blocks: { type: string; text: string }[] }) {
   const flushList = (key: string) => {
     if (!listItems.length) return;
     nodes.push(
-      <ul key={key} className="my-5 list-none space-y-2 pl-0">
+      <ul key={key} className="my-6 list-none space-y-3 pl-0">
         {listItems.map((item) => (
-          <li key={item} className="flex gap-3 text-[15px] leading-7 text-ink-soft">
-            <span aria-hidden="true" className="mt-2 size-1.5 shrink-0 rounded-full bg-accent" />
+          <li key={item} className="flex gap-3 leading-8 text-ink-soft">
+            <span
+              aria-hidden="true"
+              className="mt-3 size-1.5 shrink-0 rounded-full bg-accent"
+            />
             {item}
           </li>
         ))}
@@ -54,7 +58,7 @@ function ArticleBody({ blocks }: { blocks: { type: string; text: string }[] }) {
       nodes.push(
         <h2
           key={`h-${i}`}
-          className="font-display mt-10 text-2xl font-semibold leading-snug text-ink first:mt-0"
+          className="font-display mt-12 text-[clamp(1.5rem,2.5vw,2rem)] font-semibold leading-[1.2] text-ink first:mt-0"
         >
           {block.text}
         </h2>,
@@ -62,7 +66,7 @@ function ArticleBody({ blocks }: { blocks: { type: string; text: string }[] }) {
       return;
     }
     nodes.push(
-      <p key={`p-${i}`} className="mt-5 leading-8 text-ink-soft">
+      <p key={`p-${i}`} className="mt-5 text-[1.0625rem] leading-8 text-ink-soft">
         {block.text}
       </p>,
     );
@@ -86,13 +90,19 @@ export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug
           <nav aria-label="Breadcrumb">
             <ol className="flex flex-wrap items-center gap-1.5 text-sm text-ink-muted">
               <li>
-                <Link href="/" className="hover:text-accent">
+                <Link
+                  href="/"
+                  className="transition-colors duration-150 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
                   Home
                 </Link>
               </li>
               <li className="flex items-center gap-1.5">
                 <ChevronRight aria-hidden="true" className="size-3.5" />
-                <Link href="/blog/" className="hover:text-accent">
+                <Link
+                  href="/blog/"
+                  className="transition-colors duration-150 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+                >
                   Insights
                 </Link>
               </li>
@@ -115,7 +125,7 @@ export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug
 
       <section className="bg-background">
         <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <article className="mx-auto max-w-3xl">
+          <article className="mx-auto max-w-180">
             <ArticleBody blocks={article.blocks} />
           </article>
         </div>
@@ -124,18 +134,19 @@ export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug
       {related.length ? (
         <section className="bg-sand">
           <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-            <h2 className="font-display text-2xl font-semibold text-ink">More insights</h2>
-            <ul className="mt-8 grid gap-4 sm:grid-cols-3">
-              {related.map((item) => (
+            <p className="eyebrow">Keep reading</p>
+            <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.5rem)] font-semibold leading-[1.12] text-ink">
+              More insights
+            </h2>
+            <ul className="mt-10 grid gap-5 md:grid-cols-3">
+              {related.map((item, index) => (
                 <li key={item.slug}>
-                  <Link
-                    href={`/blog/${item.slug}/`}
-                    className="block rounded-[var(--radius-card)] border border-border bg-paper p-6 transition-colors duration-200 hover:border-accent/40 hover:bg-mist"
-                  >
-                    <h3 className="font-display text-lg font-semibold leading-snug text-ink">
-                      {item.title}
-                    </h3>
-                  </Link>
+                  <ArticleCard
+                    slug={item.slug}
+                    title={item.title}
+                    excerpt={item.excerpt}
+                    index={index}
+                  />
                 </li>
               ))}
             </ul>

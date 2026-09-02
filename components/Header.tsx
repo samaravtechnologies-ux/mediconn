@@ -38,10 +38,20 @@ const NAV_ITEMS: NavItem[] = [
   { label: "Contact", href: "/contact-2/" },
 ];
 
+function isPathActive(pathname: string, href: string, includeChildren = false) {
+  const current = pathname === "/" ? pathname : pathname.replace(/\/+$/, "");
+  const target = href === "/" ? href : href.replace(/\/+$/, "");
+
+  if (current === target) return true;
+  return includeChildren && target !== "/" && current.startsWith(`${target}/`);
+}
+
 function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLLIElement>(null);
-  const sectionActive = item.children!.some((child) => child.href === pathname);
+  const sectionActive = item.children!.some((child) =>
+    isPathActive(pathname, child.href),
+  );
 
   useEffect(() => {
     if (!open) return;
@@ -82,15 +92,17 @@ function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }
         />
       </button>
       {open && (
-        <ul className="absolute left-0 top-full z-50 w-76 overflow-hidden rounded-[var(--radius-card)] border border-border bg-paper py-2 shadow-[var(--shadow-lift)]">
+        <ul className="absolute left-0 top-full z-50 w-76 overflow-hidden rounded-card border border-border bg-paper py-2 shadow-lift">
           {item.children!.map((child) => (
             <li key={child.href}>
               <Link
                 href={child.href}
-                aria-current={child.href === pathname ? "page" : undefined}
+                aria-current={isPathActive(pathname, child.href) ? "page" : undefined}
                 onClick={() => setOpen(false)}
                 className={`block px-5 py-2.5 text-[15px] transition-colors duration-150 hover:bg-mist hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
-                  child.href === pathname ? "bg-mist font-bold text-accent" : "text-ink-soft"
+                  isPathActive(pathname, child.href)
+                    ? "bg-mist font-bold text-accent"
+                    : "text-ink-soft"
                 }`}
               >
                 {child.label}
@@ -169,9 +181,15 @@ export default function Header() {
                 <li key={item.label}>
                   <Link
                     href={item.href!}
-                    aria-current={item.href === pathname ? "page" : undefined}
+                    aria-current={
+                      isPathActive(pathname, item.href!, item.href === "/blog/")
+                        ? "page"
+                        : undefined
+                    }
                     className={`block rounded-full px-3 py-2 text-[15px] font-bold transition-colors duration-200 hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring ${
-                      item.href === pathname ? "text-accent" : "text-ink-soft"
+                      isPathActive(pathname, item.href!, item.href === "/blog/")
+                        ? "text-accent"
+                        : "text-ink-soft"
                     }`}
                   >
                     {item.label}
@@ -238,9 +256,11 @@ export default function Header() {
                             <Link
                               href={child.href}
                               onClick={closeMobile}
-                              aria-current={child.href === pathname ? "page" : undefined}
+                              aria-current={
+                                isPathActive(pathname, child.href) ? "page" : undefined
+                              }
                               className={`block px-4 py-2.5 text-[15px] hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
-                                child.href === pathname
+                                isPathActive(pathname, child.href)
                                   ? "font-bold text-accent"
                                   : "text-ink-soft"
                               }`}
@@ -256,9 +276,15 @@ export default function Header() {
                   <Link
                     href={item.href!}
                     onClick={closeMobile}
-                    aria-current={item.href === pathname ? "page" : undefined}
+                    aria-current={
+                      isPathActive(pathname, item.href!, item.href === "/blog/")
+                        ? "page"
+                        : undefined
+                    }
                     className={`block px-1 py-4 text-[15px] font-bold hover:text-accent focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring ${
-                      item.href === pathname ? "text-accent" : "text-ink"
+                      isPathActive(pathname, item.href!, item.href === "/blog/")
+                        ? "text-accent"
+                        : "text-ink"
                     }`}
                   >
                     {item.label}

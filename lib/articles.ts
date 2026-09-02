@@ -15,122 +15,6 @@ export const ARTICLES: Article[] =
     "excerpt": "Learn what revenue cycle management in healthcare is, its key steps, and how hospitals can improve revenue and reduce claim denials.",
     "blocks": [
       {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "corpoffice@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "prashant@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
         "type": "p",
         "text": "In today’s healthcare industry, providing quality treatment is only one part of success. The other critical part is ensuring that hospitals receive accurate and timely payments for their services."
       },
@@ -380,11 +264,11 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "🔹 Artificial Intelligence"
+        "text": "Artificial Intelligence"
       },
       {
         "type": "h",
-        "text": "🔹 Digital Claims Processing"
+        "text": "Digital Claims Processing"
       },
       {
         "type": "p",
@@ -477,22 +361,6 @@ export const ARTICLES: Article[] =
       {
         "type": "p",
         "text": "If you want to stay competitive and financially strong, investing in RCM is no longer optional it’s essential."
-      },
-      {
-        "type": "p",
-        "text": "Medi Consultants Private Limited"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
-      },
-      {
-        "type": "p",
-        "text": "Mobile: +91-7777000560"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
       }
     ]
   },
@@ -501,122 +369,6 @@ export const ARTICLES: Article[] =
     "title": "Hospital RCM in India: Process, KPIs & Best Practices",
     "excerpt": "Hospital Revenue Cycle Management guide for India covering process, KPIs & best practices to reduce claim denials and improve cash flow.",
     "blocks": [
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "corpoffice@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "prashant@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
       {
         "type": "p",
         "text": "In today’s complex healthcare ecosystem, hospital revenue cycle management in India is no longer just a backend finance function — it is the backbone of a hospital’s financial stability."
@@ -899,7 +651,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Improved Cash Flow"
+        "text": "Improved Cash Flow"
       },
       {
         "type": "p",
@@ -907,7 +659,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Reduced Claim Denials"
+        "text": "Reduced Claim Denials"
       },
       {
         "type": "p",
@@ -915,7 +667,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Better Financial Planning"
+        "text": "Better Financial Planning"
       },
       {
         "type": "p",
@@ -923,7 +675,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Enhanced Patient Experience"
+        "text": "Enhanced Patient Experience"
       },
       {
         "type": "p",
@@ -931,7 +683,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Compliance & Risk Reduction"
+        "text": "Compliance & Risk Reduction"
       },
       {
         "type": "p",
@@ -991,7 +743,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Train Front Desk Teams"
+        "text": "Train Front Desk Teams"
       },
       {
         "type": "p",
@@ -999,7 +751,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Standardize Documentation"
+        "text": "Standardize Documentation"
       },
       {
         "type": "p",
@@ -1007,7 +759,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Monitor KPIs Daily"
+        "text": "Monitor KPIs Daily"
       },
       {
         "type": "p",
@@ -1015,7 +767,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Build a Denial Management Team"
+        "text": "Build a Denial Management Team"
       },
       {
         "type": "p",
@@ -1023,7 +775,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "h",
-        "text": "✔ Conduct Regular Audits"
+        "text": "Conduct Regular Audits"
       },
       {
         "type": "p",
@@ -1128,22 +880,6 @@ export const ARTICLES: Article[] =
       {
         "type": "p",
         "text": "Facing high claim rejections or delayed payments?It’s time to strengthen your RCM strategy with the right systems and expertise."
-      },
-      {
-        "type": "p",
-        "text": "Medi Consultants Private Limited"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
-      },
-      {
-        "type": "p",
-        "text": "Mobile: +91-7777000560"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
       }
     ]
   },
@@ -1152,122 +888,6 @@ export const ARTICLES: Article[] =
     "title": "Top 7 Mistakes in TPA Desk Management (And How to Fix Them)",
     "excerpt": "Top 7 TPA Desk Management mistakes and how to fix them to reduce rejections, speed up approvals, and improve cash flow.",
     "blocks": [
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "corpoffice@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "prashant@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
       {
         "type": "h",
         "text": "Introduction to TPA Desk Management"
@@ -1663,22 +1283,6 @@ export const ARTICLES: Article[] =
       {
         "type": "p",
         "text": "If your hospital is facing frequent claim issues, it may be time to improve your TPA Desk Management strategy."
-      },
-      {
-        "type": "p",
-        "text": "Hospital Revenue Cycle Management: 15 Metrics Every Hospital Must Track Previous Article Hospital RCM in India: Process, KPIs & Best Practices Next Article Registered Office Medi Consultants Private Limited"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
-      },
-      {
-        "type": "p",
-        "text": "Mobile: +91-7777000560"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
       }
     ]
   },
@@ -1687,122 +1291,6 @@ export const ARTICLES: Article[] =
     "title": "Hospital Revenue Cycle Management: 15 Metrics Every Hospital Must Track",
     "excerpt": "Top hospital revenue cycle KPIs including denial rate, AR days, and clean claim rate to strengthen cash flow and profitability.",
     "blocks": [
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "corpoffice@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "prashant@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
       {
         "type": "p",
         "text": "In today’s healthcare environment, problems in the hospital revenue cycle often cause more financial loss than clinical operations. Revenue is not lost in operation theatres — it is lost in reporting gaps, delayed claims, and inefficient financial processes."
@@ -1853,7 +1341,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "p",
-        "text": "✔ Faster collections ✔ Lower denial rates ✔ Improved cash flow ✔ Better insurer negotiation ✔ Accurate financial forecasting"
+        "text": "Faster collections Lower denial rates Improved cash flow Better insurer negotiation Accurate financial forecasting"
       },
       {
         "type": "p",
@@ -2197,7 +1685,7 @@ export const ARTICLES: Article[] =
       },
       {
         "type": "p",
-        "text": "✔ Real-time KPI dashboards should be implemented to monitor performance.✔ Clear benchmark targets must be defined for revenue cycle efficiency.✔ Insurer-wise performance reports need regular leadership review.✔ Quarterly RCM audits help identify operational and financial gaps.✔ Performance-linked incentives encourage staff accountability."
+        "text": "Real-time KPI dashboards should be implemented to monitor performance.Clear benchmark targets must be defined for revenue cycle efficiency.Insurer-wise performance reports need regular leadership review.Quarterly RCM audits help identify operational and financial gaps.Performance-linked incentives encourage staff accountability."
       },
       {
         "type": "p",
@@ -2278,22 +1766,6 @@ export const ARTICLES: Article[] =
       {
         "type": "p",
         "text": "Because revenue isn’t lost in treatment — it’s lost in unmanaged metrics."
-      },
-      {
-        "type": "p",
-        "text": "What Are the 9 Steps in RCM? Complete Guide to Revenue Cycle Management Services Previous Article Top 7 Mistakes in TPA Desk Management (And How to Fix Them) Next Article Registered Office Medi Consultants Private Limited"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
-      },
-      {
-        "type": "p",
-        "text": "Mobile: +91-7777000560"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
       }
     ]
   },
@@ -2302,122 +1774,6 @@ export const ARTICLES: Article[] =
     "title": "What Are the 9 Steps in RCM? Complete Guide to Revenue Cycle Management Services",
     "excerpt": "Discover the 9 essential steps in RCM and how Revenue Cycle Management Services improve billing accuracy and strengthen healthcare cash flow.",
     "blocks": [
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "corpoffice@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "prashant@medicongroupindia.com"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
-      {
-        "type": "li",
-        "text": "Solutions TPA Desk Management"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Empanelment"
-      },
-      {
-        "type": "li",
-        "text": "Claim & Debt Management"
-      },
-      {
-        "type": "li",
-        "text": "Corporate Health Management"
-      },
-      {
-        "type": "li",
-        "text": "Consultations Hospital Performance Transformation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Accreditation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Business Development"
-      },
-      {
-        "type": "li",
-        "text": "Medico Legal Consultation"
-      },
-      {
-        "type": "li",
-        "text": "Hospital Recruitment"
-      },
       {
         "type": "h",
         "text": "What Are the 9 Steps in RCM?"
@@ -2869,22 +2225,6 @@ export const ARTICLES: Article[] =
       {
         "type": "p",
         "text": "Without structured Revenue Cycle Management Services, organizations risk revenue leakage and operational inefficiency. With optimized workflows and advanced technology, providers can secure sustainable financial growth."
-      },
-      {
-        "type": "p",
-        "text": "What is the Revenue Cycle Process? Complete Guide to Revenue Cycle Management Servieces Previous Article Hospital Revenue Cycle Management: 15 Metrics Every Hospital Must Track Next Article Registered Office Medi Consultants Private Limited"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
-      },
-      {
-        "type": "p",
-        "text": "Mobile: +91-7777000560"
-      },
-      {
-        "type": "p",
-        "text": "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana-122002"
       }
     ]
   }

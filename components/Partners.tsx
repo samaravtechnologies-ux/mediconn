@@ -16,18 +16,19 @@ export default function Partners() {
           <p className="mt-4 text-ink-muted">Accelerating their journey</p>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+        <ul className="mt-12 grid grid-cols-2 gap-4 md:grid-cols-4">
           {PARTNER_LOGOS.map(({ name, src }) => (
             <li
               key={name}
-              className="flex h-28 items-center justify-center rounded-[var(--radius-card)] border border-border bg-paper p-5"
+              className="flex min-h-28 items-center justify-center rounded-card border border-border bg-paper p-5 shadow-soft"
             >
               <Image
                 src={src}
                 alt={`${name} logo`}
                 width={150}
                 height={80}
-                className="max-h-16 w-auto object-contain"
+                sizes="(min-width: 768px) 20vw, 42vw"
+                className="max-h-15 max-w-full w-auto object-contain"
               />
             </li>
           ))}
