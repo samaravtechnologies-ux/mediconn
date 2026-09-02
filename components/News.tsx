@@ -1,21 +1,6 @@
-const NEWS = [
-  {
-    date: "Nov 2023",
-    text: "Medicon Group (A Unit of Medi Consultant Pvt Ltd) celebrated its 12th Foundation Day anniversary at Radisson Hotel, Gurugram.",
-  },
-  {
-    date: "Advisory",
-    text: "Medicon Group welcomes Mr. J E Prasad to their Advisory Board as Chief Advisor of TPA & Empanelment Solutions.",
-  },
-  {
-    date: "Partnership",
-    text: "Pawana Hospital, Pune signs MOU with Medicon Group for exclusive facilitation of TPA and recovery management.",
-  },
-  {
-    date: "Advisory",
-    text: "Medicon Group welcomes Mr. Navneet Kumar to their Advisory Board as Chief Advisor of Health Tech Solutions.",
-  },
-];
+import Link from "next/link";
+import { ArrowUpRight } from "lucide-react";
+import { ARTICLES } from "@/lib/articles";
 
 export default function News() {
   return (
@@ -32,19 +17,35 @@ export default function News() {
             </h2>
           </div>
           <p className="max-w-md text-ink-muted sm:justify-self-end">
-            Company milestones, partnerships and leadership updates from Medicon
-            Group.
+            Insights on revenue cycle management, TPA desk operations and hospital
+            finance from the Medicon Group team.
           </p>
         </div>
 
         <ul className="mt-12 grid gap-5 sm:grid-cols-2">
-          {NEWS.map(({ date, text }) => (
-            <li
-              key={text}
-              className="rounded-[var(--radius-card)] border border-border bg-paper p-7"
-            >
-              <p className="text-xs font-bold text-warm">{date}</p>
-              <p className="mt-3 text-lg leading-8 text-ink-soft">{text}</p>
+          {ARTICLES.map(({ slug, title, excerpt }) => (
+            <li key={slug}>
+              <Link
+                href={`/blog/${slug}/`}
+                className="group flex h-full flex-col justify-between gap-6 rounded-[var(--radius-card)] border border-border bg-paper p-7 transition-colors duration-200 hover:border-accent/40 hover:bg-mist focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
+              >
+                <div>
+                  <p className="text-xs font-bold text-warm">Insights</p>
+                  <h3 className="font-display mt-3 text-xl font-semibold leading-snug text-ink">
+                    {title}
+                  </h3>
+                  <p className="mt-3 line-clamp-3 text-[15px] leading-7 text-ink-soft">
+                    {excerpt}
+                  </p>
+                </div>
+                <span className="flex items-center gap-1.5 text-sm font-bold text-accent">
+                  Read article
+                  <ArrowUpRight
+                    aria-hidden="true"
+                    className="size-4 transition-transform duration-200 group-hover:-translate-y-0.5 group-hover:translate-x-0.5"
+                  />
+                </span>
+              </Link>
             </li>
           ))}
         </ul>

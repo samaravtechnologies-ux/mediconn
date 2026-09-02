@@ -1,16 +1,5 @@
 import Image from "next/image";
-
-const LOGOS = [
-  { name: "Medanta Gurgaon", src: "/logos/medanta-gurgaon.png" },
-  { name: "Medanta Ranchi", src: "/logos/medanta-ranchi.png" },
-  { name: "Ravindra Hospital", src: "/logos/ravindra.png" },
-  { name: "Matrika Hospital, Rewari", src: "/logos/matrika.png" },
-  { name: "Silver Stik", src: "/logos/silver-stik.png" },
-  { name: "Inrythem", src: "/logos/inrythem.png" },
-  { name: "Mayo Medical Centre", src: "/logos/mayo.png" },
-  { name: "Swastik Hospital", src: "/logos/swastik.jpg" },
-  { name: "Sadh Care Hospital", src: "/logos/sadh-care.png" },
-];
+import { PARTNER_LOGOS } from "@/lib/partners";
 
 export default function Partners() {
   return (
@@ -27,8 +16,8 @@ export default function Partners() {
           <p className="mt-4 text-ink-muted">Accelerating their journey</p>
         </div>
 
-        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-5">
-          {LOGOS.map(({ name, src }) => (
+        <ul className="mt-12 grid grid-cols-2 gap-4 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5">
+          {PARTNER_LOGOS.map(({ name, src }) => (
             <li
               key={name}
               className="flex h-28 items-center justify-center rounded-[var(--radius-card)] border border-border bg-paper p-5"

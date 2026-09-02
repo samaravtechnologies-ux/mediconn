@@ -170,6 +170,14 @@ export default function Footer() {
           <ul className="flex gap-6">
             <li>
               <Link
+                href="/blog/"
+                className="transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                Insights
+              </Link>
+            </li>
+            <li>
+              <Link
                 href="/faq/"
                 className="transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >

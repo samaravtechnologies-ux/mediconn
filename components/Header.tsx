@@ -34,6 +34,7 @@ const NAV_ITEMS: NavItem[] = [
     ],
   },
   { label: "FAQ", href: "/faq/" },
+  { label: "Insights", href: "/blog/" },
   { label: "Contact", href: "/contact-2/" },
 ];
 
