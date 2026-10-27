@@ -3,12 +3,14 @@ import PageHero from "@/components/PageHero";
 import RelatedServices from "@/components/RelatedServices";
 import { CtaBand } from "@/components/PageSections";
 import { ShieldCheck } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "About Medicon",
   description:
     "Medicon Group is a unit of Medi Consultant Private Limited, with almost a hundred colleagues across 29 states delivering health claim investigation, case management, audit, healthcare consulting and medico-legal services.",
-};
+  path: "/about-medicon/",
+});
 
 const STORY = [
   "Medicon Group is a unit of Medi Consultant Private Limited, incorporated under the Companies Registration Act 1956, with almost a hundred colleagues based across 29 states — all from healthcare services and consulting backgrounds.",

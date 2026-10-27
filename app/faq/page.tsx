@@ -3,16 +3,36 @@ import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/PageSections";
 import { FAQ_GROUPS } from "@/lib/faq";
 import { Plus } from "lucide-react";
+import JsonLd from "@/components/JsonLd";
+import { absoluteUrl, pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "FAQ",
   description:
     "Answers to common questions about Medicon Group's TPA desk management, payment recovery, empanelment, accreditation, recruitment and healthcare advisory services.",
+  path: "/faq/",
+});
+
+const faqSchema = {
+  "@context": "https://schema.org",
+  "@type": "FAQPage",
+  "@id": `${absoluteUrl("/faq/")}#faq`,
+  mainEntity: FAQ_GROUPS.flatMap((group) =>
+    group.items.map((item) => ({
+      "@type": "Question",
+      name: item.q,
+      acceptedAnswer: {
+        "@type": "Answer",
+        text: item.a,
+      },
+    })),
+  ),
 };
 
 export default function FaqPage() {
   return (
     <>
+      <JsonLd data={faqSchema} />
       <PageHero
         eyebrow="Frequently asked questions"
         title="The questions hospitals ask us first"

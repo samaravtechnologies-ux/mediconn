@@ -3,12 +3,14 @@ import ArticleCard from "@/components/ArticleCard";
 import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/PageSections";
 import { ARTICLES } from "@/lib/articles";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Insights",
   description:
     "Articles on hospital revenue cycle management, TPA desk operations, claim recovery and healthcare finance from Medicon Group.",
-};
+  path: "/blog/",
+});
 
 export default function BlogIndexPage() {
   return (

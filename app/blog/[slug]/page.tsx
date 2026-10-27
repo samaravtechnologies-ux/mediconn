@@ -5,7 +5,9 @@ import Link from "next/link";
 import { ChevronRight } from "lucide-react";
 import ArticleCard from "@/components/ArticleCard";
 import { CtaBand } from "@/components/PageSections";
+import JsonLd from "@/components/JsonLd";
 import { ARTICLES, getArticle } from "@/lib/articles";
+import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -20,10 +22,12 @@ export async function generateMetadata({
   const article = getArticle(slug);
   if (!article) return {};
 
-  return {
+  return pageMetadata({
     title: article.title,
     description: article.excerpt,
-  };
+    path: `/blog/${article.slug}/`,
+    type: "article",
+  });
 }
 
 function ArticleBody({ blocks }: { blocks: { type: string; text: string }[] }) {
@@ -82,9 +86,25 @@ export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug
   if (!article) notFound();
 
   const related = ARTICLES.filter((a) => a.slug !== slug).slice(0, 3);
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    "@id": `${absoluteUrl(`/blog/${article.slug}/`)}#article`,
+    headline: article.title,
+    description: article.excerpt,
+    url: absoluteUrl(`/blog/${article.slug}/`),
+    mainEntityOfPage: absoluteUrl(`/blog/${article.slug}/`),
+    author: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+    publisher: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
 
   return (
     <>
+      <JsonLd data={articleSchema} />
       <section className="bg-sand">
         <div className="mx-auto max-w-350 px-5 py-14 sm:px-8 lg:py-20">
           <nav aria-label="Breadcrumb">

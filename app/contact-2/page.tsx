@@ -2,12 +2,14 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RelatedServices from "@/components/RelatedServices";
 import { Building2, Handshake, Headset, Mail, MapPin, Phone } from "lucide-react";
+import { pageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = {
+export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
   description:
     "Talk to Medicon Group about TPA desk management, payment recovery, empanelment or healthcare consulting. Call (011) 45038610 or email corpoffice@medicongroupindia.com.",
-};
+  path: "/contact-2/",
+});
 
 const CHANNELS = [
   {

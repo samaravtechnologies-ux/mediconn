@@ -3,6 +3,7 @@ import { notFound } from "next/navigation";
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RelatedServices from "@/components/RelatedServices";
+import JsonLd from "@/components/JsonLd";
 import {
   ChecklistSection,
   CtaBand,
@@ -13,6 +14,7 @@ import {
   type Tone,
 } from "@/components/PageSections";
 import { SERVICE_PAGES, categoryHref, getServicePage } from "@/lib/service-pages";
+import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = false;
 
@@ -27,13 +29,34 @@ export async function generateMetadata({
   const page = getServicePage(slug);
   if (!page) return {};
 
-  return { title: page.eyebrow, description: page.lede };
+  return pageMetadata({
+    title: page.eyebrow,
+    description: page.lede,
+    path: `/${page.slug}/`,
+  });
 }
 
 export default async function ServicePageRoute({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
   const page = getServicePage(slug);
   if (!page) notFound();
+
+  const serviceSchema = {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    "@id": `${absoluteUrl(`/${page.slug}/`)}#service`,
+    name: page.eyebrow,
+    description: page.lede,
+    url: absoluteUrl(`/${page.slug}/`),
+    serviceType: page.eyebrow,
+    areaServed: {
+      "@type": "Country",
+      name: "India",
+    },
+    provider: {
+      "@id": `${SITE_URL}/#organization`,
+    },
+  };
 
   // The hero is sand, so content bands start on paper and alternate from there.
   // Building the list first means a page missing a section never ends up with
@@ -109,6 +132,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
 
   return (
     <>
+      <JsonLd data={serviceSchema} />
       <PageHero
         eyebrow={page.eyebrow}
         title={page.title}
