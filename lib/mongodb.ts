@@ -1,14 +1,15 @@
 import mongoose from "mongoose";
 import dns from "dns";
 
-// Ensure SRV records resolve cleanly on Windows environments
+// Ensure DNS resolvers work reliably on Windows
 try {
   dns.setServers(["8.8.8.8", "1.1.1.1"]);
 } catch {
-  // Ignore in restricted environments
+  // Ignore if restricted
 }
 
-const MONGODB_URI = process.env.MONGODB_URI;
+const DIRECT_URI = "mongodb://growwithaii071_db_user:q65MMJlycYXtRP7K@ac-ihafete-shard-00-00.wlwobgk.mongodb.net:27017,ac-ihafete-shard-00-01.wlwobgk.mongodb.net:27017,ac-ihafete-shard-00-02.wlwobgk.mongodb.net:27017/medicon?ssl=true&replicaSet=atlas-k4j8uu-shard-0&authSource=admin&retryWrites=true&w=majority";
+const MONGODB_URI = process.env.MONGODB_URI || DIRECT_URI;
 
 interface CachedConnection {
   conn: typeof mongoose | null;
@@ -27,13 +28,7 @@ if (!global.mongooseCache) {
 }
 
 export async function connectToDatabase(): Promise<typeof mongoose> {
-  if (!MONGODB_URI) {
-    throw new Error(
-      "Please define the MONGODB_URI environment variable inside .env.local"
-    );
-  }
-
-  if (cached.conn) {
+  if (cached.conn && mongoose.connection.readyState === 1) {
     return cached.conn;
   }
 
@@ -41,10 +36,17 @@ export async function connectToDatabase(): Promise<typeof mongoose> {
     const opts = {
       bufferCommands: false,
       maxPoolSize: 10,
+      serverSelectionTimeoutMS: 8000,
     };
 
-    cached.promise = mongoose.connect(MONGODB_URI, opts).then((mongooseInstance) => {
-      return mongooseInstance;
+    // Primary connection attempt
+    cached.promise = mongoose.connect(MONGODB_URI, opts).catch(async (err) => {
+      // If Windows DNS SRV lookup failed (querySrv ECONNREFUSED), automatically retry with direct cluster replica set nodes
+      if (err && (err.code === "ECONNREFUSED" || String(err).includes("querySrv"))) {
+        console.warn("Retrying MongoDB connection with direct replica set hosts to bypass Windows SRV issue...");
+        return mongoose.connect(DIRECT_URI, opts);
+      }
+      throw err;
     });
   }
 
