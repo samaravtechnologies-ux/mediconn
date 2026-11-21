@@ -2,9 +2,12 @@ import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/PageSections";
 import { FAQ_GROUPS } from "@/lib/faq";
+import { getFaqGroups } from "@/app/actions/faq";
 import { Plus } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
 import { absoluteUrl, pageMetadata } from "@/lib/seo";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "FAQ",
@@ -13,23 +16,26 @@ export const metadata: Metadata = pageMetadata({
   path: "/faq/",
 });
 
-const faqSchema = {
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "@id": `${absoluteUrl("/faq/")}#faq`,
-  mainEntity: FAQ_GROUPS.flatMap((group) =>
-    group.items.map((item) => ({
-      "@type": "Question",
-      name: item.q,
-      acceptedAnswer: {
-        "@type": "Answer",
-        text: item.a,
-      },
-    })),
-  ),
-};
+export default async function FaqPage() {
+  const dbGroups = await getFaqGroups();
+  const faqGroups = dbGroups && dbGroups.length > 0 ? dbGroups : FAQ_GROUPS;
 
-export default function FaqPage() {
+  const faqSchema = {
+    "@context": "https://schema.org",
+    "@type": "FAQPage",
+    "@id": `${absoluteUrl("/faq/")}#faq`,
+    mainEntity: faqGroups.flatMap((group: any) =>
+      group.items.map((item: any) => ({
+        "@type": "Question",
+        name: item.q,
+        acceptedAnswer: {
+          "@type": "Answer",
+          text: item.a,
+        },
+      })),
+    ),
+  };
+
   return (
     <>
       <JsonLd data={faqSchema} />
@@ -48,10 +54,10 @@ export default function FaqPage() {
             <nav aria-label="FAQ topics" className="lg:col-span-3">
               <p className="eyebrow">Jump to a topic</p>
               <ul className="mt-5 space-y-1.5 lg:sticky lg:top-28">
-                {FAQ_GROUPS.map((group) => (
-                  <li key={group.id}>
+                {faqGroups.map((group: any) => (
+                  <li key={group.id || group.slug}>
                     <a
-                      href={`#${group.id}`}
+                      href={`#${group.id || group.slug}`}
                       className="block rounded-lg px-3 py-2 text-[15px] leading-6 text-ink-soft transition-colors duration-150 hover:bg-mist hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring"
                     >
                       {group.title}
@@ -63,14 +69,14 @@ export default function FaqPage() {
 
             <div className="lg:col-span-9">
               <div className="space-y-16">
-                {FAQ_GROUPS.map((group) => (
-                  <section key={group.id} id={group.id} className="scroll-mt-32">
+                {faqGroups.map((group: any) => (
+                  <section key={group.id || group.slug} id={group.id || group.slug} className="scroll-mt-32">
                     <h2 className="font-display text-[clamp(1.6rem,2.4vw,2.1rem)] font-semibold leading-snug text-ink">
                       {group.title}
                     </h2>
 
                     <ul className="mt-7 space-y-3">
-                      {group.items.map((item) => (
+                      {group.items.map((item: any) => (
                         <li key={item.q}>
                           <details className="group rounded-[var(--radius-card)] border border-border bg-paper px-6 shadow-[var(--shadow-soft)] open:bg-paper">
                             <summary className="flex cursor-pointer list-none items-start justify-between gap-5 py-5 text-left font-display text-[17px] font-semibold leading-7 text-ink marker:hidden focus-visible:outline-2 focus-visible:-outline-offset-2 focus-visible:outline-ring">

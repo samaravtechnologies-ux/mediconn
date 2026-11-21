@@ -3,7 +3,10 @@ import ArticleCard from "@/components/ArticleCard";
 import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/PageSections";
 import { ARTICLES } from "@/lib/articles";
+import { getArticles } from "@/app/actions/blog";
 import { pageMetadata } from "@/lib/seo";
+
+export const revalidate = 60;
 
 export const metadata: Metadata = pageMetadata({
   title: "Insights",
@@ -12,7 +15,10 @@ export const metadata: Metadata = pageMetadata({
   path: "/blog/",
 });
 
-export default function BlogIndexPage() {
+export default async function BlogIndexPage() {
+  const dbArticles = await getArticles();
+  const articlesList = dbArticles && dbArticles.length > 0 ? dbArticles : ARTICLES;
+
   return (
     <>
       <PageHero
@@ -34,7 +40,7 @@ export default function BlogIndexPage() {
           </div>
 
           <ul className="mt-12 grid gap-5 md:grid-cols-2">
-            {ARTICLES.map(({ slug, title, excerpt }, index) => (
+            {articlesList.map(({ slug, title, excerpt }: any, index: number) => (
               <li key={slug}>
                 <ArticleCard
                   slug={slug}

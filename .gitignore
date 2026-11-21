@@ -23,6 +23,7 @@
 # misc
 .DS_Store
 *.pem
+medicon/
 
 # debug
 npm-debug.log*

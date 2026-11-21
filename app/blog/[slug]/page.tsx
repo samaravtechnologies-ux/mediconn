@@ -7,9 +7,11 @@ import ArticleCard from "@/components/ArticleCard";
 import { CtaBand } from "@/components/PageSections";
 import JsonLd from "@/components/JsonLd";
 import { ARTICLES, getArticle } from "@/lib/articles";
+import { getArticleBySlug } from "@/app/actions/blog";
 import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return ARTICLES.map((article) => ({ slug: article.slug }));
@@ -19,7 +21,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/blog/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const dbArticle = await getArticleBySlug(slug);
+  const article = dbArticle || getArticle(slug);
   if (!article) return {};
 
   return pageMetadata({
@@ -82,7 +85,8 @@ function ArticleBody({ blocks }: { blocks: { type: string; text: string }[] }) {
 
 export default async function BlogArticlePage({ params }: PageProps<"/blog/[slug]">) {
   const { slug } = await params;
-  const article = getArticle(slug);
+  const dbArticle = await getArticleBySlug(slug);
+  const article = dbArticle || getArticle(slug);
   if (!article) notFound();
 
   const related = ARTICLES.filter((a) => a.slug !== slug).slice(0, 3);

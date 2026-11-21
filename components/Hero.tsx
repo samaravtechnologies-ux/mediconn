@@ -23,7 +23,23 @@ const SERVICE_LINKS = [
   },
 ];
 
-export default function Hero() {
+interface HeroProps {
+  config?: {
+    heroEyebrow?: string;
+    heroTitle?: string;
+    heroLede?: string;
+    heroCtaText?: string;
+    heroCtaLink?: string;
+  } | null;
+}
+
+export default function Hero({ config }: HeroProps = {}) {
+  const eyebrow = config?.heroEyebrow || "Hospital claims & operations partner";
+  const title = config?.heroTitle || "Taking care of your patients' health claims.";
+  const lede = config?.heroLede || "So your hospital can stay focused on care, while we handle TPA desks, recovery and empanelment with people who have run these operations themselves.";
+  const ctaText = config?.heroCtaText || "Talk to our team";
+  const ctaLink = config?.heroCtaLink || "/contact-2/";
+
   return (
     <section className="relative overflow-hidden bg-background">
       <div
@@ -36,26 +52,23 @@ export default function Hero() {
           <div className="lg:col-span-6 xl:pr-10">
             <p className="eyebrow flex items-center gap-3">
               <span aria-hidden="true" className="h-px w-9 bg-accent" />
-              Hospital claims &amp; operations partner
+              {eyebrow}
             </p>
 
             <h1 className="font-display mt-7 text-[clamp(2.9rem,5.4vw,5.4rem)] font-semibold leading-[1.02] text-ink">
-              Taking care of your patients&apos;{" "}
-              <span className="text-accent">health claims</span>.
+              {title}
             </h1>
 
             <p className="mt-7 max-w-xl text-lg leading-8 text-ink-soft sm:text-xl sm:leading-9">
-              So your hospital can stay focused on care, while we handle TPA
-              desks, recovery and empanelment with people who have run these
-              operations themselves.
+              {lede}
             </p>
 
             <div className="mt-9 flex flex-wrap items-center gap-x-7 gap-y-4">
               <Link
-                href="/contact-2/"
+                href={ctaLink}
                 className="inline-flex items-center gap-2.5 rounded-full bg-ink px-7 py-4 text-sm font-bold text-white shadow-[var(--shadow-soft)] transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
               >
-                Talk to our team
+                {ctaText}
                 <ArrowUpRight aria-hidden="true" className="size-4" />
               </Link>
               <a

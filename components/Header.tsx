@@ -144,15 +144,21 @@ export default function Header() {
               corpoffice@medicongroupindia.com
             </a>
           </div>
-          <a
-            href="https://digiclaim.in/"
-            target="_blank"
-            rel="noopener noreferrer"
-            className="flex items-center gap-1.5 font-bold text-cyan-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-          >
-            <LogIn aria-hidden="true" className="size-3.5" />
-            Hospital Login
-          </a>
+          <div className="flex items-center gap-4">
+            <Link
+              href="/admin"
+              className="hidden sm:flex items-center gap-1.5 font-medium text-slate-300 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-xs"
+            >
+              Admin Panel
+            </Link>
+            <Link
+              href="/login"
+              className="flex items-center gap-1.5 font-bold text-cyan-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+            >
+              <LogIn aria-hidden="true" className="size-3.5" />
+              Hospital Login
+            </Link>
+          </div>
         </div>
       </div>
 

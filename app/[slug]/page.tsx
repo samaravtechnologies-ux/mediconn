@@ -14,9 +14,11 @@ import {
   type Tone,
 } from "@/components/PageSections";
 import { SERVICE_PAGES, categoryHref, getServicePage } from "@/lib/service-pages";
+import { getServiceBySlug } from "@/app/actions/services";
 import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
 
-export const dynamicParams = false;
+export const dynamicParams = true;
+export const revalidate = 60;
 
 export function generateStaticParams() {
   return SERVICE_PAGES.map((page) => ({ slug: page.slug }));
@@ -26,7 +28,8 @@ export async function generateMetadata({
   params,
 }: PageProps<"/[slug]">): Promise<Metadata> {
   const { slug } = await params;
-  const page = getServicePage(slug);
+  const dbService = await getServiceBySlug(slug);
+  const page = dbService || getServicePage(slug);
   if (!page) return {};
 
   return pageMetadata({
@@ -38,7 +41,8 @@ export async function generateMetadata({
 
 export default async function ServicePageRoute({ params }: PageProps<"/[slug]">) {
   const { slug } = await params;
-  const page = getServicePage(slug);
+  const dbService = await getServiceBySlug(slug);
+  const page = dbService || getServicePage(slug);
   if (!page) notFound();
 
   const serviceSchema = {

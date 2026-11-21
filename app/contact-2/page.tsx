@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/PageHero";
 import RelatedServices from "@/components/RelatedServices";
+import ContactForm from "@/components/ContactForm";
 import { Building2, Handshake, Headset, Mail, MapPin, Phone } from "lucide-react";
 import { pageMetadata } from "@/lib/seo";
 
@@ -114,6 +115,8 @@ export default function ContactPage() {
           </ul>
         </div>
       </section>
+
+      <ContactForm />
 
       <section className="bg-sand">
         <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">

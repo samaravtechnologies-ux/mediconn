@@ -6,11 +6,16 @@ import Founder from "@/components/Founder";
 import Pillars from "@/components/Pillars";
 import Partners from "@/components/Partners";
 import News from "@/components/News";
+import { getSiteConfig } from "@/app/actions/siteConfig";
 
-export default function Home() {
+export const revalidate = 60;
+
+export default async function Home() {
+  const homeConfig = await getSiteConfig("home");
+
   return (
     <>
-      <Hero />
+      <Hero config={homeConfig} />
       <Services />
       <WhatElseWeDo />
       <Testimonials />
