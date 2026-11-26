@@ -5,16 +5,20 @@ import { FAQ_GROUPS } from "@/lib/faq";
 import { getFaqGroups } from "@/app/actions/faq";
 import { Plus } from "lucide-react";
 import JsonLd from "@/components/JsonLd";
-import { absoluteUrl, pageMetadata } from "@/lib/seo";
+import { absoluteUrl, getDynamicPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  title: "FAQ",
-  description:
-    "Answers to common questions about Medicon Group's TPA desk management, payment recovery, empanelment, accreditation, recruitment and healthcare advisory services.",
-  path: "/faq/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata({
+    route: "faq",
+    fallbackTitle: "FAQ",
+    fallbackDescription:
+      "Answers to common questions about Medicon Group's TPA desk management, payment recovery, empanelment, accreditation, recruitment and healthcare advisory services.",
+    fallbackPath: "/faq/",
+    fallbackKeywords: ["Hospital Operations FAQ", "TPA Desk FAQs", "Cashless Mediclaim Questions"],
+  });
+}
 
 export default async function FaqPage() {
   const dbGroups = await getFaqGroups();

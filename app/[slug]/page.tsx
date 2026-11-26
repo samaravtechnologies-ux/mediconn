@@ -15,7 +15,7 @@ import {
 } from "@/components/PageSections";
 import { SERVICE_PAGES, categoryHref, getServicePage } from "@/lib/service-pages";
 import { getServiceBySlug } from "@/app/actions/services";
-import { absoluteUrl, pageMetadata, SITE_URL } from "@/lib/seo";
+import { absoluteUrl, getDynamicPageMetadata, SITE_URL } from "@/lib/seo";
 
 export const dynamicParams = true;
 export const revalidate = 60;
@@ -32,10 +32,11 @@ export async function generateMetadata({
   const page = dbService || getServicePage(slug);
   if (!page) return {};
 
-  return pageMetadata({
-    title: page.eyebrow,
-    description: page.lede,
-    path: `/${page.slug}/`,
+  return getDynamicPageMetadata({
+    route: page.slug,
+    fallbackTitle: page.eyebrow,
+    fallbackDescription: page.lede,
+    fallbackPath: `/${page.slug}/`,
   });
 }
 

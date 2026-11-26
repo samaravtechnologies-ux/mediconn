@@ -4,16 +4,20 @@ import PageHero from "@/components/PageHero";
 import { CtaBand } from "@/components/PageSections";
 import { ARTICLES } from "@/lib/articles";
 import { getArticles } from "@/app/actions/blog";
-import { pageMetadata } from "@/lib/seo";
+import { getDynamicPageMetadata } from "@/lib/seo";
 
 export const revalidate = 60;
 
-export const metadata: Metadata = pageMetadata({
-  title: "Insights",
-  description:
-    "Articles on hospital revenue cycle management, TPA desk operations, claim recovery and healthcare finance from Medicon Group.",
-  path: "/blog/",
-});
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata({
+    route: "blog",
+    fallbackTitle: "Insights",
+    fallbackDescription:
+      "Articles on hospital revenue cycle management, TPA desk operations, claim recovery and healthcare finance from Medicon Group.",
+    fallbackPath: "/blog/",
+    fallbackKeywords: ["Hospital Revenue Cycle Blog", "TPA Desk Best Practices", "Healthcare Finance India"],
+  });
+}
 
 export default async function BlogIndexPage() {
   const dbArticles = await getArticles();

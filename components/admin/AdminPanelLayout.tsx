@@ -27,6 +27,7 @@ import { AboutPageManager } from "./AboutPageManager";
 import { BlogManager } from "./BlogManager";
 import { FaqManager } from "./FaqManager";
 import { ContactManager } from "./ContactManager";
+import { SeoManager } from "./SeoManager";
 import { getServices, updateService, createService } from "@/app/actions/services";
 import { getInquiries, updateInquiryStatus } from "@/app/actions/inquiries";
 import { 
@@ -329,54 +330,7 @@ export function AdminPanelLayout() {
           )}
 
           {currentView === "seo" && (
-            <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
-              <div>
-                <h2 className="text-xl font-bold text-slate-900 flex items-center gap-2">
-                  <FileCode2 className="w-5 h-5 text-cyan-600" />
-                  SEO, OpenGraph & Structured Schema Configuration
-                </h2>
-                <p className="text-xs text-slate-500 mt-1">
-                  Global search engine optimization settings across all public website pages and dynamic service routes.
-                </p>
-              </div>
-
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-                <div className="border border-slate-200 rounded-xl p-4 space-y-2">
-                  <span className="font-bold text-slate-800">Primary Domain (SITE_URL)</span>
-                  <input
-                    type="text"
-                    readOnly
-                    value="https://medicongroupindia.com"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 font-mono text-slate-700"
-                  />
-                  <p className="text-slate-400 text-[11px]">Canonical root for absoluteUrl calculations.</p>
-                </div>
-
-                <div className="border border-slate-200 rounded-xl p-4 space-y-2">
-                  <span className="font-bold text-slate-800">Target Country / Geo-Targeting</span>
-                  <input
-                    type="text"
-                    readOnly
-                    value="India (ISO-3166 IN)"
-                    className="w-full bg-slate-50 border border-slate-200 rounded-lg p-2 font-mono text-slate-700"
-                  />
-                  <p className="text-slate-400 text-[11px]">Applied to Schema.org areaServed attribute.</p>
-                </div>
-              </div>
-
-              <div className="bg-slate-900 text-slate-200 p-5 rounded-xl font-mono text-xs">
-                <p className="text-emerald-400 font-bold mb-2">// Verified Next.js Schema.org JSON-LD Output</p>
-                <p className="text-cyan-300">&lt;script type=&quot;application/ld+json&quot;&gt; {JSON.stringify({
-                  "@context": "https://schema.org",
-                  "@type": "Organization",
-                  "name": "Medicon Group",
-                  "url": "https://medicongroupindia.com",
-                  "logo": "https://medicongroupindia.com/brand/medicon-logo.png",
-                  "telephone": "+91-11-45038610",
-                  "email": "corpoffice@medicongroupindia.com"
-                }, null, 2)} &lt;/script&gt;</p>
-              </div>
-            </div>
+            <SeoManager />
           )}
 
           {currentView === "settings" && (

@@ -3,14 +3,20 @@ import PageHero from "@/components/PageHero";
 import RelatedServices from "@/components/RelatedServices";
 import ContactForm from "@/components/ContactForm";
 import { Building2, Handshake, Headset, Mail, MapPin, Phone } from "lucide-react";
-import { pageMetadata } from "@/lib/seo";
+import { getDynamicPageMetadata } from "@/lib/seo";
 
-export const metadata: Metadata = pageMetadata({
-  title: "Contact Us",
-  description:
-    "Talk to Medicon Group about TPA desk management, payment recovery, empanelment or healthcare consulting. Call (011) 45038610 or email corpoffice@medicongroupindia.com.",
-  path: "/contact-2/",
-});
+export const revalidate = 60;
+
+export async function generateMetadata(): Promise<Metadata> {
+  return getDynamicPageMetadata({
+    route: "contact-2",
+    fallbackTitle: "Contact Us",
+    fallbackDescription:
+      "Talk to Medicon Group about TPA desk management, payment recovery, empanelment or healthcare consulting. Call (011) 45038610 or email corpoffice@medicongroupindia.com.",
+    fallbackPath: "/contact-2/",
+    fallbackKeywords: ["Contact Medicon Group", "Hospital Operations Hotline", "TPA Consultation Delhi NCR"],
+  });
+}
 
 const CHANNELS = [
   {
