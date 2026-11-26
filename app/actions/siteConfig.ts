@@ -4,7 +4,7 @@ import { connectToDatabase } from "@/lib/mongodb";
 import { SiteConfig } from "@/models/SiteConfig";
 import { revalidatePath } from "next/cache";
 
-export async function getSiteConfig(key: "home" | "about" | "general") {
+export async function getSiteConfig(key: "home" | "about" | "general" | "branding" | string) {
   try {
     await connectToDatabase();
     const doc = await SiteConfig.findOne({ key }).lean();
@@ -16,7 +16,7 @@ export async function getSiteConfig(key: "home" | "about" | "general") {
   }
 }
 
-export async function saveSiteConfig(key: "home" | "about" | "general", data: Record<string, any>) {
+export async function saveSiteConfig(key: "home" | "about" | "general" | "branding" | string, data: Record<string, any>) {
   try {
     await connectToDatabase();
     const updated = await SiteConfig.findOneAndUpdate(
@@ -28,6 +28,7 @@ export async function saveSiteConfig(key: "home" | "about" | "general", data: Re
     revalidatePath("/admin");
     if (key === "home") revalidatePath("/");
     if (key === "about") revalidatePath("/about-medicon");
+    if (key === "branding") revalidatePath("/", "layout");
 
     return { success: true, data: JSON.parse(JSON.stringify(updated.data)) };
   } catch (error) {

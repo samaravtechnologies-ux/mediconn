@@ -28,6 +28,7 @@ import { BlogManager } from "./BlogManager";
 import { FaqManager } from "./FaqManager";
 import { ContactManager } from "./ContactManager";
 import { SeoManager } from "./SeoManager";
+import { BrandingHeaderFooterManager } from "./BrandingHeaderFooterManager";
 import { getServices, updateService, createService } from "@/app/actions/services";
 import { getInquiries, updateInquiryStatus } from "@/app/actions/inquiries";
 import { 
@@ -331,6 +332,10 @@ export function AdminPanelLayout() {
 
           {currentView === "seo" && (
             <SeoManager />
+          )}
+
+          {currentView === "branding" && (
+            <BrandingHeaderFooterManager />
           )}
 
           {currentView === "settings" && (

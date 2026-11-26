@@ -21,7 +21,8 @@ import {
   BookOpen,
   HelpCircle,
   MapPin,
-  Sparkles
+  Sparkles,
+  Palette
 } from "lucide-react";
 
 export type AdminView = 
@@ -35,6 +36,7 @@ export type AdminView =
   | "faq" 
   | "contact" 
   | "seo" 
+  | "branding"
   | "settings";
 
 interface AdminSidebarProps {
@@ -140,6 +142,13 @@ export function AdminSidebar({
           label: "SEO & Schema.org",
           icon: FileCode2,
           badge: null,
+        },
+        {
+          id: "branding",
+          label: "Logo, Header & Footer",
+          icon: Palette,
+          badge: "Brand",
+          badgeColor: "bg-amber-100 text-amber-800",
         },
         {
           id: "settings",

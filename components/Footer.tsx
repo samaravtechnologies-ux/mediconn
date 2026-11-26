@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { Building2, Mail, MapPin, Phone } from "lucide-react";
+import type { BrandingConfig } from "@/components/admin/BrandingHeaderFooterManager";
 
 function LinkedInIcon({ className }: { className?: string }) {
   return (
@@ -44,22 +45,34 @@ const SOCIALS = [
   },
 ];
 
-export default function Footer() {
+export default function Footer({ config }: { config?: BrandingConfig | null } = {}) {
+  const bannerSubtitle = config?.footerBannerSubtitle || "Start a conversation";
+  const bannerTitle = config?.footerBannerTitle || "We are optimists who love to work together.";
+  const bannerCtaText = config?.footerBannerCtaText || "Contact Medicon";
+  const bannerCtaLink = config?.footerBannerCtaLink || "/contact-2/";
+  const footerLogo = config?.footerLogoUrl || "/brand/medicon-logo-white.svg";
+  const footerBlurb = config?.footerBlurb || "A Unit of Medi Consultant Pvt. Ltd. Taking care of your patients' health claims so you can focus on care.";
+  const corporateOffice = config?.corporateOffice || "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana - 122002";
+  const registeredOffice = config?.registeredOffice || "101, 1st floor, Medicon Complex, Metro Pillar No. 804, Sector-15, Dwarka, New Delhi - 110078";
+  const supportEmail = config?.supportEmail || "corpoffice@medicongroupindia.com";
+  const phoneMobile = config?.phoneMobile || "+91-7777000560";
+  const copyright = config?.copyrightText || `© ${new Date().getFullYear()} Medi Consultant Private Limited. All rights reserved.`;
+
   return (
     <footer className="bg-ink text-white">
       <div className="mx-auto max-w-350 px-5 pt-16 sm:px-8 lg:pt-20">
         <div className="grid gap-8 rounded-[var(--radius-card)] bg-white/5 p-9 sm:p-12 md:grid-cols-[1fr_auto] md:items-end">
           <div>
-            <p className="text-[13px] font-bold text-cyan-300">Start a conversation</p>
+            <p className="text-[13px] font-bold text-cyan-300">{bannerSubtitle}</p>
             <p className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
-              We are optimists who love to work together.
+              {bannerTitle}
             </p>
           </div>
           <Link
-            href="/contact-2/"
+            href={bannerCtaLink}
             className="justify-self-start rounded-full bg-white px-7 py-4 text-sm font-bold text-ink transition-colors duration-200 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:justify-self-end"
           >
-            Contact Medicon
+            {bannerCtaText}
           </Link>
         </div>
       </div>
@@ -71,18 +84,15 @@ export default function Footer() {
             aria-label="Medicon Group — home"
             className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
           >
-            <Image
-              src="/brand/medicon-logo-white.svg"
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={footerLogo}
               alt="Medicon Group"
-              width={504}
-              height={256}
-              unoptimized
-              className="h-13 w-auto"
+              className="h-13 w-auto object-contain max-h-16"
             />
           </Link>
           <p className="mt-5 text-sm leading-7 text-white/70">
-            A Unit of Medi Consultant Pvt. Ltd. Taking care of your
-            patients&apos; health claims so you can focus on care.
+            {footerBlurb}
           </p>
           <ul className="mt-6 flex gap-3">
             {SOCIALS.map(({ label, href, Icon }) => (
@@ -106,11 +116,8 @@ export default function Footer() {
             <MapPin aria-hidden="true" className="size-4" />
             Registered Office
           </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70">
-            Medi Consultants Private Limited
-            <br />
-            101, 1st floor, Medicon Complex, Metro Pillar No. 804, Sector-15,
-            Dwarka, New Delhi - 110078
+          <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
+            {registeredOffice}
           </p>
         </div>
 
@@ -119,10 +126,8 @@ export default function Footer() {
             <Building2 aria-hidden="true" className="size-4" />
             Corporate Office
           </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70">
-            Medicon Group
-            <br />
-            270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana - 122002
+          <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
+            {corporateOffice}
           </p>
         </div>
 
@@ -137,27 +142,19 @@ export default function Footer() {
           <ul className="mt-4 space-y-2.5 text-sm">
             <li>
               <a
-                href="mailto:corpoffice@medicongroupindia.com"
+                href={`mailto:${supportEmail}`}
                 className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-cyan-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
-                corpoffice@medicongroupindia.com
+                {supportEmail}
               </a>
             </li>
             <li>
               <a
-                href="mailto:prashant@medicongroupindia.com"
-                className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-cyan-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                prashant@medicongroupindia.com
-              </a>
-            </li>
-            <li>
-              <a
-                href="tel:+917777000560"
+                href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
                 className="flex items-center gap-1.5 text-white/90 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
               >
                 <Phone aria-hidden="true" className="size-4" />
-                +91-7777000560
+                {phoneMobile}
               </a>
             </li>
           </ul>
@@ -166,7 +163,7 @@ export default function Footer() {
 
       <div className="border-t border-white/10">
         <div className="mx-auto flex max-w-350 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/55 sm:flex-row sm:px-8">
-          <p>© Medicon Group. All Rights Reserved.</p>
+          <p>{copyright}</p>
           <ul className="flex gap-6">
             <li>
               <Link

@@ -5,6 +5,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { ChevronDown, LogIn, Mail, Menu, Phone, X } from "lucide-react";
+import type { BrandingConfig } from "@/components/admin/BrandingHeaderFooterManager";
 
 type NavChild = { label: string; href: string };
 type NavItem = { label: string; href?: string; children?: NavChild[] };
@@ -115,7 +116,7 @@ function DesktopDropdown({ item, pathname }: { item: NavItem; pathname: string }
   );
 }
 
-export default function Header() {
+export default function Header({ config }: { config?: BrandingConfig | null } = {}) {
   const [mobileOpen, setMobileOpen] = useState(false);
   const [openSection, setOpenSection] = useState<string | null>(null);
   const pathname = usePathname();
@@ -124,43 +125,57 @@ export default function Header() {
     setOpenSection(null);
   };
 
+  const showTopbar = config?.topbarEnabled !== false;
+  const phoneLandline = config?.phoneLandline || "(011) 45038610";
+  const phoneMobile = config?.phoneMobile || "+91-7777000560";
+  const supportEmail = config?.supportEmail || "corpoffice@medicongroupindia.com";
+  const headerLogo = config?.headerLogoUrl || "/brand/medicon-logo.png";
+  const headerLogoAlt = config?.headerLogoAlt || "Medicon Group";
+  const headerCtaText = config?.headerCtaText || "Get in touch";
+  const headerCtaLink = config?.headerCtaLink || "/contact-2/";
+  const showLogin = config?.showHospitalLogin !== false;
+
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
-      <div className="bg-ink text-white">
-        <div className="mx-auto flex max-w-350 items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
-          <div className="flex items-center gap-5">
-            <a
-              href="tel:+917777000560"
-              className="flex items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <Phone aria-hidden="true" className="size-3.5" />
-              +91-7777000560
-            </a>
-            <a
-              href="mailto:corpoffice@medicongroupindia.com"
-              className="hidden items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
-            >
-              <Mail aria-hidden="true" className="size-3.5" />
-              corpoffice@medicongroupindia.com
-            </a>
-          </div>
-          <div className="flex items-center gap-4">
-            <Link
-              href="/admin"
-              className="hidden sm:flex items-center gap-1.5 font-medium text-slate-300 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-xs"
-            >
-              Admin Panel
-            </Link>
-            <Link
-              href="/login"
-              className="flex items-center gap-1.5 font-bold text-cyan-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-            >
-              <LogIn aria-hidden="true" className="size-3.5" />
-              Hospital Login
-            </Link>
+      {showTopbar && (
+        <div className="bg-ink text-white">
+          <div className="mx-auto flex max-w-350 items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
+            <div className="flex items-center gap-5">
+              <a
+                href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
+                className="flex items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+              >
+                <Phone aria-hidden="true" className="size-3.5" />
+                {phoneMobile}
+              </a>
+              <a
+                href={`mailto:${supportEmail}`}
+                className="hidden items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
+              >
+                <Mail aria-hidden="true" className="size-3.5" />
+                {supportEmail}
+              </a>
+            </div>
+            <div className="flex items-center gap-4">
+              <Link
+                href="/admin"
+                className="hidden sm:flex items-center gap-1.5 font-medium text-slate-300 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-xs"
+              >
+                Admin Panel
+              </Link>
+              {showLogin && (
+                <Link
+                  href="/login"
+                  className="flex items-center gap-1.5 font-bold text-cyan-300 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <LogIn aria-hidden="true" className="size-3.5" />
+                  Hospital Login
+                </Link>
+              )}
+            </div>
           </div>
         </div>
-      </div>
+      )}
 
       <div className="mx-auto flex max-w-350 items-center justify-between gap-5 px-5 py-4 sm:px-8">
         <Link
@@ -168,13 +183,12 @@ export default function Header() {
           aria-label="Medicon Group — home"
           className="flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
         >
-          <Image
-            src="/brand/medicon-logo.png"
-            alt="Medicon Group"
-            width={504}
-            height={256}
-            priority
-            className="h-11 w-auto sm:h-13"
+          {/* eslint-disable-next-line @next/next/no-img-element */}
+          <img
+            src={headerLogo}
+            alt={headerLogoAlt}
+            style={{ height: `${config?.headerLogoHeight || 48}px` }}
+            className="w-auto object-contain max-h-16"
           />
         </Link>
 
@@ -208,10 +222,10 @@ export default function Header() {
 
         <div className="flex items-center gap-2">
           <Link
-            href="/contact-2/"
+            href={headerCtaLink}
             className="hidden rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring sm:block"
           >
-            Get in touch
+            {headerCtaText}
           </Link>
           <button
             type="button"

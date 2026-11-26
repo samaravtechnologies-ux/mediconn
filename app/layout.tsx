@@ -2,6 +2,8 @@ import type { Metadata } from "next";
 import { Figtree, Noto_Sans } from "next/font/google";
 import SiteShell from "@/components/SiteShell";
 import JsonLd from "@/components/JsonLd";
+import { getSiteConfig } from "@/app/actions/siteConfig";
+import type { BrandingConfig } from "@/components/admin/BrandingHeaderFooterManager";
 import {
   absoluteUrl,
   DEFAULT_DESCRIPTION,
@@ -79,15 +81,30 @@ const websiteSchema = {
   publisher: { "@id": `${SITE_URL}/#organization` },
 };
 
-export default function RootLayout({ children }: LayoutProps<"/">) {
+export default async function RootLayout({ children }: LayoutProps<"/">) {
+  let brandingConfig: BrandingConfig | null = null;
+  try {
+    brandingConfig = await getSiteConfig("branding");
+  } catch {
+    // Fall back to defaults
+  }
+
   return (
     <html
       lang="en"
       className={`${notoSans.variable} ${figtree.variable} h-full scroll-smooth antialiased`}
     >
+      <head>
+        {brandingConfig?.faviconUrl && (
+          <link rel="icon" href={brandingConfig.faviconUrl} />
+        )}
+        {brandingConfig?.appleTouchIconUrl && (
+          <link rel="apple-touch-icon" href={brandingConfig.appleTouchIconUrl} />
+        )}
+      </head>
       <body className="flex min-h-full flex-col">
         <JsonLd data={[organizationSchema, websiteSchema]} />
-        <SiteShell>{children}</SiteShell>
+        <SiteShell brandingConfig={brandingConfig}>{children}</SiteShell>
       </body>
     </html>
   );

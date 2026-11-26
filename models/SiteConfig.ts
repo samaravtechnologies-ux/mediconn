@@ -1,7 +1,7 @@
 import mongoose, { Schema, Document, Model } from "mongoose";
 
 export interface ISiteConfig extends Document {
-  key: "home" | "about" | "general";
+  key: "home" | "about" | "general" | "branding" | string;
   data: Record<string, any>;
   updatedAt: Date;
 }
