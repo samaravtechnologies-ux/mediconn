@@ -22,7 +22,14 @@ export async function generateMetadata(): Promise<Metadata> {
 
 export default async function FaqPage() {
   const dbGroups = await getFaqGroups();
-  const faqGroups = dbGroups && dbGroups.length > 0 ? dbGroups : FAQ_GROUPS;
+  const rawGroups = dbGroups && dbGroups.length > 0 ? dbGroups : FAQ_GROUPS;
+  const faqGroups = rawGroups
+    .filter((g: any) => g.enabled !== false)
+    .map((g: any) => ({
+      ...g,
+      items: (g.items || []).filter((item: any) => item.enabled !== false),
+    }))
+    .filter((g: any) => g.items.length > 0);
 
   const faqSchema = {
     "@context": "https://schema.org",

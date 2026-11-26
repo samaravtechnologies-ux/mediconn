@@ -4,6 +4,7 @@ import RelatedServices from "@/components/RelatedServices";
 import { CtaBand } from "@/components/PageSections";
 import { ShieldCheck } from "lucide-react";
 import { getDynamicPageMetadata } from "@/lib/seo";
+import { getSiteConfig } from "@/app/actions/siteConfig";
 
 export const revalidate = 60;
 
@@ -127,160 +128,203 @@ function PersonCard({
   );
 }
 
-export default function AboutPage() {
+export default async function AboutPage() {
+  const aboutConfig = await getSiteConfig("about");
+  const vis = aboutConfig?.sectionsVisibility || {};
+
+  const showHero = vis.showHero !== false;
+  const showStory = vis.showStory !== false;
+  const showReach = vis.showReach !== false;
+  const showStats = vis.showStats !== false;
+  const showDirectors = vis.showDirectors !== false;
+  const showAdvisory = vis.showAdvisory !== false;
+  const showTeam = vis.showTeam !== false;
+  const showJoin = vis.showJoin !== false;
+  const showCta = vis.showCta !== false;
+  const showRelated = vis.showRelated !== false;
+
+  const currentStory: string[] = aboutConfig?.storyParagraphs || STORY;
+  const currentReach: string[] = aboutConfig?.reachParagraphs || REACH;
+  const currentStats = aboutConfig?.stats || STATS;
+  const currentDirectors = aboutConfig?.directors?.map((d: any) => ({ name: d.name, role: d.role, body: d.bio })) || DIRECTORS;
+
   return (
     <>
-      <PageHero
-        eyebrow="About Medicon"
-        title="A hundred colleagues who have run these operations themselves"
-        lede="Medicon Group is a unit of Medi Consultant Private Limited — a national provider of technology-enabled healthcare claims, recovery and consulting services, working with some of India's most reputed healthcare brands."
-        image="/media/mission.jpg"
-        imageAlt="Medicon Group and hospital teams bringing their hands together"
-        breadcrumbs={[{ label: "About Medicon" }]}
-      />
+      {showHero && (
+        <PageHero
+          eyebrow="About Medicon"
+          title="A hundred colleagues who have run these operations themselves"
+          lede="Medicon Group is a unit of Medi Consultant Private Limited — a national provider of technology-enabled healthcare claims, recovery and consulting services, working with some of India's most reputed healthcare brands."
+          image="/media/mission.jpg"
+          imageAlt="Medicon Group and hospital teams bringing their hands together"
+          breadcrumbs={[{ label: "About Medicon" }]}
+        />
+      )}
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <div className="grid gap-10 lg:grid-cols-2 lg:gap-16">
-            <div>
-              <p className="eyebrow">Who we are</p>
-              <div className="mt-5 space-y-5">
-                {STORY.map((para) => (
-                  <p key={para} className="leading-8 text-ink-soft">
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </div>
-            <div>
-              <p className="eyebrow">Towards a global footprint</p>
-              <div className="mt-5 space-y-5">
-                {REACH.map((para) => (
-                  <p key={para} className="leading-8 text-ink-soft">
-                    {para}
-                  </p>
-                ))}
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="bg-sand">
-        <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <div className="max-w-3xl">
-            <p className="eyebrow">Why choose Medicon</p>
-            <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
-              The numbers behind the work
-            </h2>
-          </div>
-
-          <dl className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
-            {STATS.map((stat) => (
-              <div
-                key={stat.label}
-                className="rounded-[var(--radius-card)] border border-border bg-paper p-7 shadow-[var(--shadow-soft)]"
-              >
-                <dt className="font-display text-3xl font-semibold text-ink">
-                  {stat.value}
-                </dt>
-                <dd className="mt-2">
-                  <p className="text-sm font-bold text-accent">{stat.label}</p>
-                  <p className="mt-3 text-[15px] leading-7 text-ink-soft">{stat.body}</p>
-                </dd>
-              </div>
-            ))}
-          </dl>
-
-          <div className="mt-8 flex items-start gap-4 rounded-[var(--radius-card)] border border-border bg-mist p-7">
-            <ShieldCheck aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-accent" />
-            <div>
-              <h3 className="font-display text-lg font-semibold text-ink">
-                Client data protection & confidentiality
-              </h3>
-              <p className="mt-2 text-[15px] leading-7 text-ink-soft">
-                Medicon Group follows all international standards for client and patient
-                data confidentiality and protection.
-              </p>
+      {(showStory || showReach) && (
+        <section className="bg-background">
+          <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
+            <div className={`grid gap-10 ${showStory && showReach ? "lg:grid-cols-2 lg:gap-16" : "grid-cols-1"}`}>
+              {showStory && (
+                <div>
+                  <p className="eyebrow">Who we are</p>
+                  <div className="mt-5 space-y-5">
+                    {currentStory.map((para: string, idx: number) => (
+                      <p key={idx} className="leading-8 text-ink-soft">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )}
+              {showReach && (
+                <div>
+                  <p className="eyebrow">Towards a global footprint</p>
+                  <div className="mt-5 space-y-5">
+                    {currentReach.map((para: string, idx: number) => (
+                      <p key={idx} className="leading-8 text-ink-soft">
+                        {para}
+                      </p>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <section className="bg-background">
-        <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <div className="max-w-3xl">
-            <p className="eyebrow">Board of directors</p>
-            <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
-              The people accountable for your account
-            </h2>
-          </div>
-          <ul className="mt-12 grid gap-5 lg:grid-cols-2">
-            {DIRECTORS.map((person) => (
-              <PersonCard key={person.name} {...person} />
-            ))}
-          </ul>
+      {showStats && (
+        <section className="bg-sand">
+          <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Why choose Medicon</p>
+              <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
+                The numbers behind the work
+              </h2>
+            </div>
 
-          <div className="mt-20 max-w-3xl">
-            <p className="eyebrow">Medicon advisory board</p>
-            <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
-              Experience we lean on
-            </h2>
-          </div>
-          <ul className="mt-12 grid gap-5 lg:grid-cols-2">
-            {ADVISORY.map((person) => (
-              <PersonCard key={person.name} {...person} />
-            ))}
-          </ul>
-        </div>
-      </section>
+            <dl className="mt-12 grid gap-5 sm:grid-cols-2 lg:grid-cols-4">
+              {currentStats.map((stat: any) => (
+                <div
+                  key={stat.label}
+                  className="rounded-[var(--radius-card)] border border-border bg-paper p-7 shadow-[var(--shadow-soft)]"
+                >
+                  <dt className="font-display text-3xl font-semibold text-ink">
+                    {stat.value}
+                  </dt>
+                  <dd className="mt-2">
+                    <p className="text-sm font-bold text-accent">{stat.label}</p>
+                    <p className="mt-3 text-[15px] leading-7 text-ink-soft">{stat.body}</p>
+                  </dd>
+                </div>
+              ))}
+            </dl>
 
-      <section className="bg-sand">
-        <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <div className="max-w-3xl">
-            <p className="eyebrow">Our team</p>
-            <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
-              Our team is made up of genuinely gifted minds
-            </h2>
-          </div>
-          <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {TEAM.map((member) => (
-              <li
-                key={member.name}
-                className="rounded-[var(--radius-card)] border border-border bg-paper p-6 shadow-[var(--shadow-soft)]"
-              >
-                <p className="font-display text-lg font-semibold text-ink">{member.name}</p>
-                <p className="mt-1 text-sm leading-6 text-ink-muted">{member.role}</p>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
-
-      <section className="bg-background">
-        <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
-          <div className="rounded-[var(--radius-card)] border border-border bg-mist p-8 sm:p-12">
-            <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
-              <div className="max-w-2xl">
-                <p className="eyebrow">Want to join our team?</p>
-                <h2 className="font-display mt-4 text-[clamp(1.7rem,2.6vw,2.25rem)] font-semibold leading-[1.15] text-ink">
-                  If you care, there&apos;s a place for you.
-                </h2>
+            <div className="mt-8 flex items-start gap-4 rounded-[var(--radius-card)] border border-border bg-mist p-7">
+              <ShieldCheck aria-hidden="true" className="mt-0.5 size-6 shrink-0 text-accent" />
+              <div>
+                <h3 className="font-display text-lg font-semibold text-ink">
+                  Client data protection & confidentiality
+                </h3>
+                <p className="mt-2 text-[15px] leading-7 text-ink-soft">
+                  Medicon Group follows all international standards for client and patient
+                  data confidentiality and protection.
+                </p>
               </div>
-              <a
-                href="mailto:hr@medicongroupindia.com"
-                className="shrink-0 rounded-full bg-ink px-7 py-4 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
-              >
-                Share your resume
-              </a>
             </div>
           </div>
-        </div>
-      </section>
+        </section>
+      )}
 
-      <CtaBand heading="Want to talk about how we could work with your hospital?" />
+      {(showDirectors || showAdvisory) && (
+        <section className="bg-background">
+          <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
+            {showDirectors && (
+              <>
+                <div className="max-w-3xl">
+                  <p className="eyebrow">Board of directors</p>
+                  <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
+                    The people accountable for your account
+                  </h2>
+                </div>
+                <ul className="mt-12 grid gap-5 lg:grid-cols-2">
+                  {currentDirectors.map((person: any) => (
+                    <PersonCard key={person.name} {...person} />
+                  ))}
+                </ul>
+              </>
+            )}
 
-      <RelatedServices heading="What we do" />
+            {showAdvisory && (
+              <>
+                <div className={`${showDirectors ? "mt-20 " : ""}max-w-3xl`}>
+                  <p className="eyebrow">Medicon advisory board</p>
+                  <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
+                    Experience we lean on
+                  </h2>
+                </div>
+                <ul className="mt-12 grid gap-5 lg:grid-cols-2">
+                  {ADVISORY.map((person) => (
+                    <PersonCard key={person.name} {...person} />
+                  ))}
+                </ul>
+              </>
+            )}
+          </div>
+        </section>
+      )}
+
+      {showTeam && (
+        <section className="bg-sand">
+          <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
+            <div className="max-w-3xl">
+              <p className="eyebrow">Our team</p>
+              <h2 className="font-display mt-4 text-[clamp(1.9rem,3vw,2.75rem)] font-semibold leading-[1.12] text-ink">
+                Our team is made up of genuinely gifted minds
+              </h2>
+            </div>
+            <ul className="mt-12 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+              {TEAM.map((member) => (
+                <li
+                  key={member.name}
+                  className="rounded-[var(--radius-card)] border border-border bg-paper p-6 shadow-[var(--shadow-soft)]"
+                >
+                  <p className="font-display text-lg font-semibold text-ink">{member.name}</p>
+                  <p className="mt-1 text-sm leading-6 text-ink-muted">{member.role}</p>
+                </li>
+              ))}
+            </ul>
+          </div>
+        </section>
+      )}
+
+      {showJoin && (
+        <section className="bg-background">
+          <div className="mx-auto max-w-350 px-5 py-16 sm:px-8 lg:py-20">
+            <div className="rounded-[var(--radius-card)] border border-border bg-mist p-8 sm:p-12">
+              <div className="flex flex-col items-start justify-between gap-8 lg:flex-row lg:items-center">
+                <div className="max-w-2xl">
+                  <p className="eyebrow">Want to join our team?</p>
+                  <h2 className="font-display mt-4 text-[clamp(1.7rem,2.6vw,2.25rem)] font-semibold leading-[1.15] text-ink">
+                    If you care, there&apos;s a place for you.
+                  </h2>
+                </div>
+                <a
+                  href="mailto:hr@medicongroupindia.com"
+                  className="shrink-0 rounded-full bg-ink px-7 py-4 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring"
+                >
+                  Share your resume
+                </a>
+              </div>
+            </div>
+          </div>
+        </section>
+      )}
+
+      {showCta && <CtaBand heading="Want to talk about how we could work with your hospital?" />}
+
+      {showRelated && <RelatedServices heading="What we do" />}
     </>
   );
 }

@@ -30,6 +30,7 @@ import {
 export function BlogManager() {
   const [articles, setArticles] = useState<Article[]>(ARTICLES);
   const [searchQuery, setSearchQuery] = useState("");
+  const [statusFilter, setStatusFilter] = useState<"all" | "published" | "draft">("all");
   const [editingArticle, setEditingArticle] = useState<Article | null>(null);
   const [showNewModal, setShowNewModal] = useState(false);
   const [saveToast, setSaveToast] = useState(false);
@@ -59,11 +60,37 @@ export function BlogManager() {
     setTimeout(() => setSaveToast(false), 2500);
   };
 
-  const filteredArticles = articles.filter((a) =>
-    a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    a.slug.toLowerCase().includes(searchQuery.toLowerCase()) ||
-    a.excerpt.toLowerCase().includes(searchQuery.toLowerCase())
-  );
+  const filteredArticles = articles.filter((a) => {
+    const matchesSearch =
+      a.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      a.slug.toLowerCase().includes(searchQuery.toLowerCase()) ||
+      a.excerpt.toLowerCase().includes(searchQuery.toLowerCase());
+    const isPub = (a as any).published !== false;
+    const matchesStatus =
+      statusFilter === "all" ||
+      (statusFilter === "published" && isPub) ||
+      (statusFilter === "draft" && !isPub);
+    return matchesSearch && matchesStatus;
+  });
+
+  const handleToggleArticleStatus = async (slug: string) => {
+    const art = articles.find((a) => a.slug === slug);
+    if (!art) return;
+    const nextPublished = (art as any).published === false ? true : false;
+    const updatedArticles = articles.map((a) =>
+      a.slug === slug ? { ...a, published: nextPublished } : a
+    );
+    setArticles(updatedArticles);
+    if (editingArticle?.slug === slug) {
+      setEditingArticle({ ...editingArticle, published: nextPublished } as any);
+    }
+    triggerSave();
+    try {
+      await updateArticle(slug, { published: nextPublished });
+    } catch (err) {
+      console.error("Failed to toggle article status in MongoDB:", err);
+    }
+  };
 
   const handleCreateArticle = async (e: React.FormEvent) => {
     e.preventDefault();
@@ -203,6 +230,18 @@ export function BlogManager() {
               <ArrowLeft className="w-3.5 h-3.5" /> Back to Articles List
             </button>
             <div className="flex items-center gap-2">
+              <button
+                type="button"
+                onClick={() => handleToggleArticleStatus(editingArticle.slug)}
+                className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-bold border transition-colors cursor-pointer ${
+                  (editingArticle as any).published !== false
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                    : "bg-amber-50 text-amber-700 border-amber-300"
+                }`}
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${(editingArticle as any).published !== false ? "bg-emerald-500" : "bg-amber-500"}`} />
+                <span>{(editingArticle as any).published !== false ? "Status: Published (Active)" : "Status: Draft (Hidden)"}</span>
+              </button>
               <Link
                 href={`/blog/${editingArticle.slug}`}
                 target="_blank"
@@ -330,9 +369,9 @@ export function BlogManager() {
         /* ARTICLES CATALOG LIST                                                     */
         /* ========================================================================= */
         <div className="space-y-4">
-          {/* Search bar */}
-          <div className="bg-white p-4 rounded-xl border border-slate-200 flex items-center justify-between gap-4">
-            <div className="relative flex-1 max-w-md">
+          {/* Search bar & Filters */}
+          <div className="bg-white p-4 rounded-xl border border-slate-200 flex flex-col sm:flex-row items-center justify-between gap-4">
+            <div className="relative flex-1 w-full max-w-md">
               <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
@@ -342,58 +381,107 @@ export function BlogManager() {
                 className="w-full pl-8 pr-3 py-1.5 bg-slate-50 border border-slate-200 rounded-lg text-xs outline-none focus:border-cyan-500"
               />
             </div>
-            <span className="text-xs text-slate-500 font-semibold">
-              Showing {filteredArticles.length} of {articles.length} articles
-            </span>
+            
+            <div className="flex items-center gap-2 w-full sm:w-auto">
+              <div className="flex items-center bg-slate-100 p-1 rounded-lg text-[11px] font-bold">
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter("all")}
+                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                    statusFilter === "all" ? "bg-white text-slate-900 shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  All ({articles.length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter("published")}
+                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                    statusFilter === "published" ? "bg-emerald-600 text-white shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Published ({articles.filter((a) => (a as any).published !== false).length})
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setStatusFilter("draft")}
+                  className={`px-2.5 py-1 rounded transition-colors cursor-pointer ${
+                    statusFilter === "draft" ? "bg-amber-600 text-white shadow-2xs" : "text-slate-600 hover:text-slate-900"
+                  }`}
+                >
+                  Drafts ({articles.filter((a) => (a as any).published === false).length})
+                </button>
+              </div>
+            </div>
           </div>
 
           {/* Articles Grid */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-            {filteredArticles.map((article) => (
-              <div
-                key={article.slug}
-                className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between space-y-4 hover:border-cyan-200 transition-colors"
-              >
-                <div>
-                  <div className="flex items-start justify-between gap-3 mb-2">
-                    <span className="text-[10px] font-bold text-cyan-800 bg-cyan-50 border border-cyan-200/60 px-2 py-0.5 rounded-md uppercase">
-                      Insight Article
-                    </span>
-                    <span className="text-[11px] text-slate-400 font-mono">
-                      {article.blocks.length} blocks
-                    </span>
+            {filteredArticles.map((article) => {
+              const isPub = (article as any).published !== false;
+              return (
+                <div
+                  key={article.slug}
+                  className={`bg-white rounded-2xl border border-slate-200/80 shadow-xs p-5 flex flex-col justify-between space-y-4 hover:border-cyan-200 transition-colors ${
+                    !isPub ? "opacity-75 bg-slate-50/50" : ""
+                  }`}
+                >
+                  <div>
+                    <div className="flex items-start justify-between gap-3 mb-2">
+                      <div className="flex items-center gap-2">
+                        <span className="text-[10px] font-bold text-cyan-800 bg-cyan-50 border border-cyan-200/60 px-2 py-0.5 rounded-md uppercase">
+                          Insight Article
+                        </span>
+                        <button
+                          type="button"
+                          onClick={() => handleToggleArticleStatus(article.slug)}
+                          className={`inline-flex items-center gap-1.5 px-2 py-0.5 rounded-md text-[10px] font-bold border transition-colors cursor-pointer ${
+                            isPub
+                              ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                              : "bg-amber-50 text-amber-700 border-amber-300"
+                          }`}
+                          title={isPub ? "Click to disable/draft article" : "Click to publish/enable article"}
+                        >
+                          <span className={`w-1.5 h-1.5 rounded-full ${isPub ? "bg-emerald-500" : "bg-amber-500"}`} />
+                          <span>{isPub ? "Published" : "Draft"}</span>
+                        </button>
+                      </div>
+                      <span className="text-[11px] text-slate-400 font-mono">
+                        {article.blocks.length} blocks
+                      </span>
+                    </div>
+
+                    <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
+                      {article.title}
+                    </h3>
+                    <p className="text-xs text-slate-500 mt-2 line-clamp-3 leading-relaxed">
+                      {article.excerpt}
+                    </p>
                   </div>
 
-                  <h3 className="text-sm font-bold text-slate-900 leading-snug line-clamp-2">
-                    {article.title}
-                  </h3>
-                  <p className="text-xs text-slate-500 mt-2 line-clamp-3 leading-relaxed">
-                    {article.excerpt}
-                  </p>
-                </div>
-
-                <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
-                  <span className="text-[11px] font-mono text-slate-400 truncate max-w-[180px]">
-                    /blog/{article.slug}
-                  </span>
-                  <div className="flex items-center gap-1.5">
-                    <button
-                      onClick={() => setEditingArticle(article)}
-                      className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
-                    >
-                      <Edit3 className="w-3 h-3 text-cyan-600" /> Edit Content
-                    </button>
-                    <button
-                      onClick={() => handleDeleteArticle(article.slug)}
-                      className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                      title="Delete article"
-                    >
-                      <Trash2 className="w-3.5 h-3.5" />
-                    </button>
+                  <div className="pt-3 border-t border-slate-100 flex items-center justify-between">
+                    <span className="text-[11px] font-mono text-slate-400 truncate max-w-[180px]">
+                      /blog/{article.slug}
+                    </span>
+                    <div className="flex items-center gap-1.5">
+                      <button
+                        onClick={() => setEditingArticle(article)}
+                        className="inline-flex items-center gap-1 px-3 py-1.5 bg-slate-100 hover:bg-slate-200 text-slate-700 rounded-lg text-xs font-semibold transition-colors cursor-pointer"
+                      >
+                        <Edit3 className="w-3 h-3 text-cyan-600" /> Edit Content
+                      </button>
+                      <button
+                        onClick={() => handleDeleteArticle(article.slug)}
+                        className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                        title="Delete article"
+                      >
+                        <Trash2 className="w-3.5 h-3.5" />
+                      </button>
+                    </div>
                   </div>
                 </div>
-              </div>
-            ))}
+              );
+            })}
           </div>
 
           {/* New Article Modal */}

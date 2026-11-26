@@ -312,6 +312,9 @@ export function AdminPanelLayout() {
                 setCurrentView("editor");
               }}
               onAddNewService={() => setShowAddServiceModal(true)}
+              onToggleStatus={(slug, newStatus) => {
+                setServices((prev) => prev.map((s) => s.slug === slug ? { ...s, status: newStatus } : s));
+              }}
             />
           )}
 

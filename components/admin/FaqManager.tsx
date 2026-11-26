@@ -99,6 +99,25 @@ export function FaqManager() {
     }
   };
 
+  const handleToggleQuestion = async (groupIndex: number, itemIndex: number) => {
+    const targetGroup = groups[groupIndex];
+    const updatedItems = [...targetGroup.items];
+    const item = updatedItems[itemIndex] as any;
+    item.enabled = item.enabled === false ? true : false;
+    const updatedGroup = { ...targetGroup, items: updatedItems };
+
+    const updated = [...groups];
+    updated[groupIndex] = updatedGroup;
+    setGroups(updated);
+    triggerSave();
+
+    try {
+      await saveFaqGroup({ slug: targetGroup.id, title: targetGroup.title, items: updatedItems });
+    } catch (err) {
+      console.error("Failed to toggle FAQ item in MongoDB:", err);
+    }
+  };
+
   const handleUpdateQuestion = async (groupIndex: number, itemIndex: number, q: string, a: string) => {
     const targetGroup = groups[groupIndex];
     const updatedItems = [...targetGroup.items];
@@ -260,13 +279,28 @@ export function FaqManager() {
                     />
                   </div>
 
-                  <button
-                    onClick={() => handleDeleteQuestion(groupIdx, itemIdx)}
-                    className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
-                    title="Delete question"
-                  >
-                    <Trash2 className="w-3.5 h-3.5" />
-                  </button>
+                  <div className="flex items-center gap-1.5 flex-shrink-0">
+                    <button
+                      type="button"
+                      onClick={() => handleToggleQuestion(groupIdx, itemIdx)}
+                      className={`inline-flex items-center gap-1.5 px-2 py-1 rounded-lg text-[10px] font-bold border transition-colors cursor-pointer ${
+                        (item as any).enabled !== false
+                          ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                          : "bg-slate-100 text-slate-500 border-slate-300"
+                      }`}
+                      title={(item as any).enabled !== false ? "Click to disable question" : "Click to enable question"}
+                    >
+                      <span className={`w-1.5 h-1.5 rounded-full ${(item as any).enabled !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                      <span>{(item as any).enabled !== false ? "Active" : "Disabled"}</span>
+                    </button>
+                    <button
+                      onClick={() => handleDeleteQuestion(groupIdx, itemIdx)}
+                      className="p-1.5 text-slate-400 hover:text-red-500 hover:bg-red-50 rounded-lg transition-colors cursor-pointer"
+                      title="Delete question"
+                    >
+                      <Trash2 className="w-3.5 h-3.5" />
+                    </button>
+                  </div>
                 </div>
 
                 <div className="pl-8">

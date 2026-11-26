@@ -137,7 +137,31 @@ export function ServiceContentEditor({
         </div>
 
         {/* View Switcher Tabs & Save Button */}
-        <div className="flex items-center gap-2.5">
+        <div className="flex flex-wrap items-center gap-2.5">
+          {/* Master Enable/Disable Service Toggle */}
+          <button
+            type="button"
+            onClick={() =>
+              setService((prev) => ({
+                ...prev,
+                status: prev.status === "draft" ? "published" : "draft",
+              }))
+            }
+            className={`inline-flex items-center gap-2 px-3 py-1.5 rounded-xl text-xs font-bold border transition-all cursor-pointer ${
+              service.status === "draft"
+                ? "bg-amber-50 text-amber-800 border-amber-300 hover:bg-amber-100"
+                : "bg-emerald-50 text-emerald-800 border-emerald-300 hover:bg-emerald-100"
+            }`}
+            title="Click to toggle service visibility on the website"
+          >
+            <span
+              className={`w-2 h-2 rounded-full ${
+                service.status === "draft" ? "bg-amber-500" : "bg-emerald-500 animate-pulse"
+              }`}
+            />
+            <span>{service.status === "draft" ? "Disabled (Draft)" : "Enabled (Public)"}</span>
+          </button>
+
           <div className="bg-slate-100 p-1 rounded-xl flex items-center text-xs font-semibold">
             <button
               onClick={() => setActiveTab("editor")}
@@ -282,11 +306,12 @@ export function ServiceContentEditor({
 
           {/* Section 2: SectionIntro */}
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <button
-              onClick={() => toggleSection("intro")}
-              className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 hover:bg-slate-50 text-left border-b border-slate-200/60 cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
+            <div className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 text-left border-b border-slate-200/60">
+              <button
+                type="button"
+                onClick={() => toggleSection("intro")}
+                className="flex items-center gap-3 flex-1 text-left cursor-pointer"
+              >
                 <div className="w-7 h-7 rounded-lg bg-amber-100 text-amber-800 flex items-center justify-center font-bold text-xs">
                   02
                 </div>
@@ -298,9 +323,37 @@ export function ServiceContentEditor({
                     Executive summary, deep narrative body, and verified bullet proof points
                   </p>
                 </div>
+              </button>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = (service.intro as any)?.enabled !== false;
+                    setService({
+                      ...service,
+                      intro: { ...(service.intro || { eyebrow: "Intro", heading: "Heading", body: "" }), enabled: !current } as any,
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                    (service.intro as any)?.enabled !== false
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                      : "bg-slate-100 text-slate-500 border-slate-300"
+                  }`}
+                  title="Enable / Disable Intro Section on public page"
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${(service.intro as any)?.enabled !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <span>{(service.intro as any)?.enabled !== false ? "Enabled" : "Disabled"}</span>
+                </button>
+                <button 
+                  type="button"
+                  onClick={() => toggleSection("intro")}
+                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  {openSections.intro ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
               </div>
-              {openSections.intro ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-            </button>
+            </div>
 
             {openSections.intro && service.intro && (
               <div className="p-6 space-y-4 text-xs">
@@ -394,11 +447,12 @@ export function ServiceContentEditor({
 
           {/* Section 3: FeatureGrid */}
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <button
-              onClick={() => toggleSection("features")}
-              className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 hover:bg-slate-50 text-left border-b border-slate-200/60 cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
+            <div className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 text-left border-b border-slate-200/60">
+              <button
+                type="button"
+                onClick={() => toggleSection("features")}
+                className="flex items-center gap-3 flex-1 text-left cursor-pointer"
+              >
                 <div className="w-7 h-7 rounded-lg bg-emerald-100 text-emerald-800 flex items-center justify-center font-bold text-xs">
                   03
                 </div>
@@ -410,9 +464,37 @@ export function ServiceContentEditor({
                     2, 3, or 4 column grid of deliverables and capabilities
                   </p>
                 </div>
+              </button>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = (service.features as any)?.enabled !== false;
+                    setService({
+                      ...service,
+                      features: { ...(service.features || { eyebrow: "Features", heading: "Capabilities", columns: 3, items: [] }), enabled: !current } as any,
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                    (service.features as any)?.enabled !== false
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                      : "bg-slate-100 text-slate-500 border-slate-300"
+                  }`}
+                  title="Enable / Disable Feature Grid on public page"
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${(service.features as any)?.enabled !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <span>{(service.features as any)?.enabled !== false ? "Enabled" : "Disabled"}</span>
+                </button>
+                <button 
+                  type="button"
+                  onClick={() => toggleSection("features")}
+                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  {openSections.features ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
               </div>
-              {openSections.features ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-            </button>
+            </div>
 
             {openSections.features && service.features && (
               <div className="p-6 space-y-4 text-xs">
@@ -499,11 +581,12 @@ export function ServiceContentEditor({
 
           {/* Section 4: ChecklistSection */}
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-            <button
-              onClick={() => toggleSection("checklist")}
-              className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 hover:bg-slate-50 text-left border-b border-slate-200/60 cursor-pointer"
-            >
-              <div className="flex items-center gap-3">
+            <div className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 text-left border-b border-slate-200/60">
+              <button
+                type="button"
+                onClick={() => toggleSection("checklist")}
+                className="flex items-center gap-3 flex-1 text-left cursor-pointer"
+              >
                 <div className="w-7 h-7 rounded-lg bg-blue-100 text-blue-800 flex items-center justify-center font-bold text-xs">
                   04
                 </div>
@@ -515,9 +598,37 @@ export function ServiceContentEditor({
                     Protocols, NABH / IRDAI compliance checklists, audit matrices
                   </p>
                 </div>
+              </button>
+
+              <div className="flex items-center gap-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const current = (service.checklist as any)?.enabled !== false;
+                    setService({
+                      ...service,
+                      checklist: { ...(service.checklist || { eyebrow: "Checklist", heading: "Verification", items: [] }), enabled: !current } as any,
+                    });
+                  }}
+                  className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                    (service.checklist as any)?.enabled !== false
+                      ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                      : "bg-slate-100 text-slate-500 border-slate-300"
+                  }`}
+                  title="Enable / Disable Checklist Section on public page"
+                >
+                  <span className={`w-1.5 h-1.5 rounded-full ${(service.checklist as any)?.enabled !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                  <span>{(service.checklist as any)?.enabled !== false ? "Enabled" : "Disabled"}</span>
+                </button>
+                <button 
+                  type="button"
+                  onClick={() => toggleSection("checklist")}
+                  className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                >
+                  {openSections.checklist ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                </button>
               </div>
-              {openSections.checklist ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-            </button>
+            </div>
 
             {openSections.checklist && service.checklist && (
               <div className="p-6 space-y-4 text-xs">
@@ -564,11 +675,12 @@ export function ServiceContentEditor({
           {/* Section 5: ProcessSteps */}
           {service.process && (
             <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm overflow-hidden">
-              <button
-                onClick={() => toggleSection("process")}
-                className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 hover:bg-slate-50 text-left border-b border-slate-200/60 cursor-pointer"
-              >
-                <div className="flex items-center gap-3">
+              <div className="w-full px-6 py-4 flex items-center justify-between bg-slate-50/70 text-left border-b border-slate-200/60">
+                <button
+                  type="button"
+                  onClick={() => toggleSection("process")}
+                  className="flex items-center gap-3 flex-1 text-left cursor-pointer"
+                >
                   <div className="w-7 h-7 rounded-lg bg-purple-100 text-purple-800 flex items-center justify-center font-bold text-xs">
                     05
                   </div>
@@ -580,9 +692,37 @@ export function ServiceContentEditor({
                       Step 1 through Step 4 operational roadmap
                     </p>
                   </div>
+                </button>
+
+                <div className="flex items-center gap-3">
+                  <button
+                    type="button"
+                    onClick={() => {
+                      const current = (service.process as any)?.enabled !== false;
+                      setService({
+                        ...service,
+                        process: { ...(service.process || { eyebrow: "Roadmap", heading: "Our Process", steps: [] }), enabled: !current } as any,
+                      });
+                    }}
+                    className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                      (service.process as any)?.enabled !== false
+                        ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                        : "bg-slate-100 text-slate-500 border-slate-300"
+                    }`}
+                    title="Enable / Disable Process Steps on public page"
+                  >
+                    <span className={`w-1.5 h-1.5 rounded-full ${(service.process as any)?.enabled !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                    <span>{(service.process as any)?.enabled !== false ? "Enabled" : "Disabled"}</span>
+                  </button>
+                  <button 
+                    type="button"
+                    onClick={() => toggleSection("process")}
+                    className="p-1 text-slate-400 hover:text-slate-600 cursor-pointer"
+                  >
+                    {openSections.process ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
+                  </button>
                 </div>
-                {openSections.process ? <ChevronUp className="w-4 h-4 text-slate-400" /> : <ChevronDown className="w-4 h-4 text-slate-400" />}
-              </button>
+              </div>
 
               {openSections.process && (
                 <div className="p-6 space-y-3 text-xs">
@@ -622,9 +762,24 @@ export function ServiceContentEditor({
 
           {/* Section 6: CTA Band */}
           <div className="bg-white rounded-2xl border border-slate-200/80 shadow-sm p-6">
-            <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2 mb-3">
-              <Megaphone className="w-4 h-4 text-cyan-600" /> Bottom CTA Band
-            </h3>
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="font-bold text-sm text-slate-900 flex items-center gap-2">
+                <Megaphone className="w-4 h-4 text-cyan-600" /> Bottom CTA Band
+              </h3>
+              <button
+                type="button"
+                onClick={() => setService({ ...service, showCta: (service as any).showCta === false ? true : false } as any)}
+                className={`inline-flex items-center gap-1.5 px-2.5 py-1 rounded-lg text-[11px] font-bold border transition-colors cursor-pointer ${
+                  (service as any).showCta !== false
+                    ? "bg-emerald-50 text-emerald-700 border-emerald-300"
+                    : "bg-slate-100 text-slate-500 border-slate-300"
+                }`}
+                title="Enable / Disable Bottom CTA Band"
+              >
+                <span className={`w-1.5 h-1.5 rounded-full ${(service as any).showCta !== false ? "bg-emerald-500" : "bg-slate-400"}`} />
+                <span>{(service as any).showCta !== false ? "Enabled" : "Disabled"}</span>
+              </button>
+            </div>
             <label className="font-bold text-slate-700 block mb-1 text-xs">CTA Band Heading</label>
             <input
               type="text"

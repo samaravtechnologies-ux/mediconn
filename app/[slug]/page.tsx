@@ -68,7 +68,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
   // two same-coloured bands touching.
   const sections: ((tone: Tone) => ReactNode)[] = [];
 
-  if (page.intro) {
+  if (page.intro && (page.intro as any).enabled !== false) {
     const intro = page.intro;
     sections.push((tone) => (
       <SectionIntro
@@ -82,7 +82,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
     ));
   }
 
-  if (page.features) {
+  if (page.features && (page.features as any).enabled !== false) {
     const features = page.features;
     sections.push((tone) => (
       <FeatureGrid
@@ -96,7 +96,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
     ));
   }
 
-  if (page.checklist) {
+  if (page.checklist && (page.checklist as any).enabled !== false) {
     const checklist = page.checklist;
     sections.push((tone) => (
       <ChecklistSection
@@ -109,7 +109,7 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
     ));
   }
 
-  if (page.longform) {
+  if (page.longform && (page.longform as any).enabled !== false) {
     const longform = page.longform;
     sections.push((tone) => (
       <LongformSection
@@ -122,8 +122,8 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
     ));
   }
 
-  if (page.process) {
-    const process = page.process;
+  if (page.process && (page.process as any).enabled !== false) {
+    const process = processVal(page.process);
     sections.push((tone) => (
       <ProcessSteps
         key="process"
@@ -138,6 +138,12 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
   return (
     <>
       <JsonLd data={serviceSchema} />
+      {page.status === "draft" && (
+        <div className="bg-amber-50 border-b border-amber-300 text-amber-900 px-4 py-2.5 text-center text-xs font-semibold flex items-center justify-center gap-2">
+          <span className="w-2 h-2 rounded-full bg-amber-500 animate-pulse"></span>
+          <span>This service is currently in Draft / Inactive mode and hidden from public navigation.</span>
+        </div>
+      )}
       <PageHero
         eyebrow={page.eyebrow}
         title={page.title}
@@ -152,9 +158,13 @@ export default async function ServicePageRoute({ params }: PageProps<"/[slug]">)
 
       {sections.map((render, i) => render(i % 2 === 0 ? "paper" : "sand"))}
 
-      <CtaBand heading={page.ctaHeading} />
+      {(page as any).showCta !== false && <CtaBand heading={page.ctaHeading} />}
 
-      <RelatedServices currentSlug={page.slug} />
+      {(page as any).showRelated !== false && <RelatedServices currentSlug={page.slug} />}
     </>
   );
+}
+
+function processVal(proc: any) {
+  return proc;
 }
