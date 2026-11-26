@@ -21,7 +21,12 @@ import {
   RotateCcw,
   Sparkles,
   Layers,
-  LayoutTemplate
+  LayoutTemplate,
+  ToggleLeft,
+  ToggleRight,
+  ShieldCheck,
+  CheckCircle2,
+  XCircle
 } from "lucide-react";
 import { getSiteConfig, saveSiteConfig } from "@/app/actions/siteConfig";
 
@@ -34,22 +39,35 @@ export interface BrandingConfig {
   faviconUrl: string;
   appleTouchIconUrl: string;
 
-  // 2. Header & Topbar
+  // 2. Header & Topbar Settings & Toggles
   topbarEnabled: boolean;
+  showTopbarPhone: boolean;
+  showTopbarEmail: boolean;
+  showTopbarHours: boolean;
+  showTopbarLogin: boolean;
+  showTopbarAdminLink: boolean;
   phoneLandline: string;
   phoneMobile: string;
   supportEmail: string;
   workingHours: string;
+  showHeaderCta: boolean;
   headerCtaText: string;
   headerCtaLink: string;
   showHospitalLogin: boolean;
 
-  // 3. Footer Settings
+  // 3. Footer Settings & Toggles
+  showFooterBanner: boolean;
   footerBannerSubtitle: string;
   footerBannerTitle: string;
   footerBannerCtaText: string;
   footerBannerCtaLink: string;
+  showFooterBrandCol: boolean;
   footerBlurb: string;
+  showFooterRegisteredOffice: boolean;
+  showFooterCorporateOffice: boolean;
+  showFooterSalesSupport: boolean;
+  showFooterSocials: boolean;
+  showFooterBottomBar: boolean;
   corporateOffice: string;
   registeredOffice: string;
   copyrightText: string;
@@ -71,19 +89,32 @@ const DEFAULT_BRANDING: BrandingConfig = {
   appleTouchIconUrl: "/icon.png",
 
   topbarEnabled: true,
+  showTopbarPhone: true,
+  showTopbarEmail: true,
+  showTopbarHours: true,
+  showTopbarLogin: true,
+  showTopbarAdminLink: true,
   phoneLandline: "(011) 45038610",
   phoneMobile: "+91-7777000560",
   supportEmail: "corpoffice@medicongroupindia.com",
   workingHours: "Mon - Sat: 9:30 AM - 6:30 PM",
+  showHeaderCta: true,
   headerCtaText: "Get in touch",
   headerCtaLink: "/contact-2/",
   showHospitalLogin: true,
 
+  showFooterBanner: true,
   footerBannerSubtitle: "Start a conversation",
   footerBannerTitle: "We are optimists who love to work together.",
   footerBannerCtaText: "Contact Medicon",
   footerBannerCtaLink: "/contact-2/",
+  showFooterBrandCol: true,
   footerBlurb: "A Unit of Medi Consultant Pvt. Ltd. Taking care of your patients' health claims so you can focus on care.",
+  showFooterRegisteredOffice: true,
+  showFooterCorporateOffice: true,
+  showFooterSalesSupport: true,
+  showFooterSocials: true,
+  showFooterBottomBar: true,
   corporateOffice: "270, Udyog Vihar, Phase-2, Sector 20, Gurugram, Haryana - 122002",
   registeredOffice: "House No 231, Gali No 2, Gurugram, Haryana - 122001",
   copyrightText: "© 2026 Medi Consultant Private Limited. All rights reserved.",
@@ -105,7 +136,7 @@ const LOGO_PRESETS = [
 ];
 
 export function BrandingHeaderFooterManager() {
-  const [activeTab, setActiveTab] = useState<"logo" | "header" | "footer" | "preview">("logo");
+  const [activeTab, setActiveTab] = useState<"sections" | "logo" | "header" | "footer" | "preview">("sections");
   const [config, setConfig] = useState<BrandingConfig>(DEFAULT_BRANDING);
   const [isSaving, setIsSaving] = useState(false);
   const [saveSuccess, setSaveSuccess] = useState(false);
@@ -148,6 +179,54 @@ export function BrandingHeaderFooterManager() {
     }
   };
 
+  // Switch Toggle Helper Component
+  const ToggleSwitch = ({
+    checked,
+    onChange,
+    label,
+    description,
+    badge
+  }: {
+    checked: boolean;
+    onChange: (checked: boolean) => void;
+    label: string;
+    description?: string;
+    badge?: string;
+  }) => (
+    <div className={`p-4 rounded-xl border transition-all flex items-center justify-between gap-4 ${
+      checked ? "bg-white border-slate-200/90 shadow-2xs" : "bg-slate-50 border-slate-200 opacity-60"
+    }`}>
+      <div className="min-w-0">
+        <div className="flex items-center gap-2">
+          <span className="text-xs font-bold text-slate-800">{label}</span>
+          {badge && (
+            <span className="text-[10px] px-1.5 py-0.5 rounded-md font-semibold bg-cyan-100 text-cyan-800">
+              {badge}
+            </span>
+          )}
+          <span className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+            checked ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+          }`}>
+            {checked ? "Enabled" : "Disabled"}
+          </span>
+        </div>
+        {description && (
+          <p className="text-[11px] text-slate-400 mt-0.5 truncate">{description}</p>
+        )}
+      </div>
+
+      <label className="relative inline-flex items-center cursor-pointer shrink-0">
+        <input
+          type="checkbox"
+          checked={checked}
+          onChange={(e) => onChange(e.target.checked)}
+          className="sr-only peer"
+        />
+        <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div>
+      </label>
+    </div>
+  );
+
   return (
     <div className="space-y-6">
       {/* Top Bar Header */}
@@ -158,11 +237,11 @@ export function BrandingHeaderFooterManager() {
               <Palette className="w-5 h-5" />
             </div>
             <h1 className="text-xl font-bold text-slate-900">
-              Logo, Favicon, Header &amp; Footer Manager
+              Logo, Header, Footer &amp; Section Visibility Manager
             </h1>
           </div>
           <p className="text-xs text-slate-500 mt-1 max-w-2xl">
-            Customize your website&apos;s brand identities: header logo, dark-mode footer logo, browser favicon, topbar contact hotlines, navigation actions, and corporate footer.
+            Control the visual brand, logos, and enable or disable any individual header or footer section with real-time toggles.
           </p>
         </div>
 
@@ -196,8 +275,9 @@ export function BrandingHeaderFooterManager() {
       </div>
 
       {/* Tabs Switcher */}
-      <div className="flex border-b border-slate-200 gap-2 bg-white px-6 pt-3 rounded-t-2xl">
+      <div className="flex border-b border-slate-200 gap-2 bg-white px-6 pt-3 rounded-t-2xl overflow-x-auto">
         {[
+          { id: "sections", label: "Section Visibility (Toggles)", icon: Sliders },
           { id: "logo", label: "Logo & Favicon Editor", icon: ImageIcon },
           { id: "header", label: "Header & Topbar Settings", icon: LayoutTemplate },
           { id: "footer", label: "Footer & Corporate Info", icon: Layers },
@@ -210,7 +290,7 @@ export function BrandingHeaderFooterManager() {
               key={tab.id}
               type="button"
               onClick={() => setActiveTab(tab.id as any)}
-              className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer ${
+              className={`flex items-center gap-2 px-4 py-3 text-xs font-bold border-b-2 transition-all cursor-pointer whitespace-nowrap ${
                 isActive
                   ? "border-cyan-600 text-cyan-800 bg-cyan-50/50 rounded-t-lg"
                   : "border-transparent text-slate-500 hover:text-slate-800 hover:border-slate-300"
@@ -222,6 +302,148 @@ export function BrandingHeaderFooterManager() {
           );
         })}
       </div>
+
+      {/* TAB 0: MASTER SECTION VISIBILITY TOGGLES */}
+      {activeTab === "sections" && (
+        <div className="space-y-6">
+          {/* Header Section Toggles */}
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <LayoutTemplate className="w-4 h-4 text-cyan-600" />
+                  Header &amp; Top Utility Bar Section Toggles
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Turn individual elements of the top utility bar and navigation on or off.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-slate-400">Header Controls</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <ToggleSwitch
+                label="Master Topbar"
+                badge="Master"
+                description="Entire dark blue utility bar at the top of every page"
+                checked={config.topbarEnabled}
+                onChange={(val) => setConfig({ ...config, topbarEnabled: val })}
+              />
+
+              <ToggleSwitch
+                label="Topbar Phone Numbers"
+                description={`Shows ${config.phoneLandline} / ${config.phoneMobile}`}
+                checked={config.showTopbarPhone}
+                onChange={(val) => setConfig({ ...config, showTopbarPhone: val })}
+              />
+
+              <ToggleSwitch
+                label="Topbar Support Email"
+                description={`Shows ${config.supportEmail}`}
+                checked={config.showTopbarEmail}
+                onChange={(val) => setConfig({ ...config, showTopbarEmail: val })}
+              />
+
+              <ToggleSwitch
+                label="Topbar Business Hours"
+                description={`Shows ${config.workingHours}`}
+                checked={config.showTopbarHours}
+                onChange={(val) => setConfig({ ...config, showTopbarHours: val })}
+              />
+
+              <ToggleSwitch
+                label="Hospital Login Link"
+                description="Direct link for hospital partners in topbar"
+                checked={config.showHospitalLogin}
+                onChange={(val) => setConfig({ ...config, showHospitalLogin: val })}
+              />
+
+              <ToggleSwitch
+                label="Admin Panel Link in Topbar"
+                description="Direct admin link for management team"
+                checked={config.showTopbarAdminLink}
+                onChange={(val) => setConfig({ ...config, showTopbarAdminLink: val })}
+              />
+
+              <ToggleSwitch
+                label="Header Action CTA Button"
+                badge="Header"
+                description={`'${config.headerCtaText}' button linking to ${config.headerCtaLink}`}
+                checked={config.showHeaderCta}
+                onChange={(val) => setConfig({ ...config, showHeaderCta: val })}
+              />
+            </div>
+          </div>
+
+          {/* Footer Section Toggles */}
+          <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+            <div className="flex items-center justify-between pb-3 border-b border-slate-100">
+              <div>
+                <h2 className="text-sm font-bold text-slate-900 flex items-center gap-2">
+                  <Layers className="w-4 h-4 text-cyan-600" />
+                  Footer Section Visibility Toggles
+                </h2>
+                <p className="text-xs text-slate-500 mt-0.5">
+                  Enable or disable any of the columns, banners, and links inside the global website footer.
+                </p>
+              </div>
+              <span className="text-xs font-semibold text-slate-400">Footer Controls</span>
+            </div>
+
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-3.5">
+              <ToggleSwitch
+                label="Pre-Footer CTA Banner"
+                badge="Banner"
+                description={`'${config.footerBannerTitle}' with '${config.footerBannerCtaText}' button`}
+                checked={config.showFooterBanner}
+                onChange={(val) => setConfig({ ...config, showFooterBanner: val })}
+              />
+
+              <ToggleSwitch
+                label="Footer Brand & Blurb Column"
+                description="White footer logo and unit description text"
+                checked={config.showFooterBrandCol}
+                onChange={(val) => setConfig({ ...config, showFooterBrandCol: val })}
+              />
+
+              <ToggleSwitch
+                label="Registered Office Address Column"
+                description="Dwarka, New Delhi registered address"
+                checked={config.showFooterRegisteredOffice}
+                onChange={(val) => setConfig({ ...config, showFooterRegisteredOffice: val })}
+              />
+
+              <ToggleSwitch
+                label="Corporate Office Address Column"
+                description="Sector 20, Udyog Vihar Gurugram headquarters"
+                checked={config.showFooterCorporateOffice}
+                onChange={(val) => setConfig({ ...config, showFooterCorporateOffice: val })}
+              />
+
+              <ToggleSwitch
+                label="Sales & Support Contact Column"
+                description="Email links and direct phone hotlines"
+                checked={config.showFooterSalesSupport}
+                onChange={(val) => setConfig({ ...config, showFooterSalesSupport: val })}
+              />
+
+              <ToggleSwitch
+                label="Social Media Icons Row"
+                description="LinkedIn, Instagram, and Facebook buttons"
+                checked={config.showFooterSocials}
+                onChange={(val) => setConfig({ ...config, showFooterSocials: val })}
+              />
+
+              <ToggleSwitch
+                label="Bottom Copyright & Legal Links Bar"
+                description="Copyright notice and quick navigation links"
+                checked={config.showFooterBottomBar}
+                onChange={(val) => setConfig({ ...config, showFooterBottomBar: val })}
+              />
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* TAB 1: LOGO & FAVICON EDITOR */}
       {activeTab === "logo" && (
@@ -461,25 +683,12 @@ export function BrandingHeaderFooterManager() {
           </div>
 
           {/* Topbar Toggle */}
-          <div className="flex items-center justify-between p-4 bg-slate-50 border border-slate-200 rounded-xl">
-            <div>
-              <span className="text-xs font-bold text-slate-800 block">
-                Top Utility Contact Bar
-              </span>
-              <p className="text-[11px] text-slate-500">
-                Display the dark contact bar at the very top of the website.
-              </p>
-            </div>
-            <label className="relative inline-flex items-center cursor-pointer">
-              <input
-                type="checkbox"
-                checked={config.topbarEnabled}
-                onChange={(e) => setConfig({ ...config, topbarEnabled: e.target.checked })}
-                className="sr-only peer"
-              />
-              <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div>
-            </label>
-          </div>
+          <ToggleSwitch
+            checked={config.topbarEnabled}
+            onChange={(val) => setConfig({ ...config, topbarEnabled: val })}
+            label="Enable Topbar (Master Switch)"
+            description="Display the dark contact bar at the very top of the website"
+          />
 
           {/* Topbar Contact Info */}
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -574,26 +783,19 @@ export function BrandingHeaderFooterManager() {
               </div>
             </div>
 
-            {/* Hospital Login link toggle */}
-            <div className="flex items-center justify-between p-3.5 bg-slate-50 border border-slate-200 rounded-xl">
-              <div>
-                <span className="text-xs font-bold text-slate-800 block">
-                  Show &quot;Hospital Login&quot; Link in Topbar
-                </span>
-                <p className="text-[11px] text-slate-500">
-                  Allows client hospitals to access the claim submission portal.
-                </p>
-              </div>
-              <label className="relative inline-flex items-center cursor-pointer">
-                <input
-                  type="checkbox"
-                  checked={config.showHospitalLogin}
-                  onChange={(e) => setConfig({ ...config, showHospitalLogin: e.target.checked })}
-                  className="sr-only peer"
-                />
-                <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div>
-              </label>
-            </div>
+            <ToggleSwitch
+              checked={config.showHeaderCta}
+              onChange={(val) => setConfig({ ...config, showHeaderCta: val })}
+              label="Show Header CTA Button"
+              description={`Displays '${config.headerCtaText}' button in header`}
+            />
+
+            <ToggleSwitch
+              checked={config.showHospitalLogin}
+              onChange={(val) => setConfig({ ...config, showHospitalLogin: val })}
+              label="Show 'Hospital Login' Link in Topbar"
+              description="Direct login link for hospital partners"
+            />
           </div>
         </div>
       )}
@@ -613,11 +815,18 @@ export function BrandingHeaderFooterManager() {
 
           {/* Footer Call-To-Action Banner */}
           <div className="space-y-4 p-5 bg-slate-50 border border-slate-200 rounded-xl">
-            <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
-              Footer Pre-Band Call to Action
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider">
+                Footer Pre-Band Call to Action
+              </h3>
+              <ToggleSwitch
+                checked={config.showFooterBanner}
+                onChange={(val) => setConfig({ ...config, showFooterBanner: val })}
+                label="Enable Banner"
+              />
+            </div>
 
-            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4">
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 pt-2">
               <div>
                 <label className="text-xs font-bold text-slate-700 block mb-1">
                   Banner Subtitle / Tagline
@@ -703,10 +912,17 @@ export function BrandingHeaderFooterManager() {
 
           {/* Social Links */}
           <div className="space-y-3 pt-4 border-t border-slate-100">
-            <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
-              <Share2 className="w-3.5 h-3.5 text-cyan-600" />
-              Social Media Profiles
-            </h3>
+            <div className="flex items-center justify-between">
+              <h3 className="text-xs font-bold text-slate-800 uppercase tracking-wider flex items-center gap-1.5">
+                <Share2 className="w-3.5 h-3.5 text-cyan-600" />
+                Social Media Profiles
+              </h3>
+              <ToggleSwitch
+                checked={config.showFooterSocials}
+                onChange={(val) => setConfig({ ...config, showFooterSocials: val })}
+                label="Show Socials"
+              />
+            </div>
 
             <div className="grid grid-cols-1 sm:grid-cols-3 gap-3">
               <div>
@@ -765,24 +981,35 @@ export function BrandingHeaderFooterManager() {
           <div className="bg-slate-100 p-4 border-b border-slate-200 flex items-center justify-between">
             <span className="text-xs font-bold text-slate-700 flex items-center gap-1.5">
               <Eye className="w-3.5 h-3.5 text-cyan-600" />
-              Live Interactive Header &amp; Footer Mock
+              Live Interactive Header &amp; Footer Mock (Reflecting All Section Toggles)
             </span>
-            <span className="text-[11px] text-slate-400">Updates live as you edit</span>
+            <span className="text-[11px] text-slate-400">Updates live as you toggle</span>
           </div>
 
           {/* Mock Header Topbar */}
           {config.topbarEnabled && (
             <div className="bg-[#0b1c33] text-white px-6 py-2.5 flex flex-wrap items-center justify-between text-xs border-b border-white/10">
               <div className="flex items-center gap-4 text-white/80">
-                <span className="flex items-center gap-1.5">
-                  <Phone className="w-3.5 h-3.5 text-cyan-300" /> {config.phoneLandline} / {config.phoneMobile}
-                </span>
-                <span className="hidden sm:flex items-center gap-1.5">
-                  <Mail className="w-3.5 h-3.5 text-cyan-300" /> {config.supportEmail}
-                </span>
+                {config.showTopbarPhone && (
+                  <span className="flex items-center gap-1.5">
+                    <Phone className="w-3.5 h-3.5 text-cyan-300" /> {config.phoneLandline} / {config.phoneMobile}
+                  </span>
+                )}
+                {config.showTopbarEmail && (
+                  <span className="hidden sm:flex items-center gap-1.5">
+                    <Mail className="w-3.5 h-3.5 text-cyan-300" /> {config.supportEmail}
+                  </span>
+                )}
               </div>
               <div className="flex items-center gap-3">
-                <span className="text-white/60 hidden md:inline">{config.workingHours}</span>
+                {config.showTopbarHours && (
+                  <span className="text-white/60 hidden md:inline">{config.workingHours}</span>
+                )}
+                {config.showTopbarAdminLink && (
+                  <span className="text-slate-300 hover:text-white cursor-pointer">
+                    Admin Panel
+                  </span>
+                )}
                 {config.showHospitalLogin && (
                   <span className="text-cyan-300 font-bold hover:underline cursor-pointer">
                     Hospital Login ↗
@@ -815,12 +1042,14 @@ export function BrandingHeaderFooterManager() {
               <span>Contact</span>
             </div>
 
-            <button
-              type="button"
-              className="px-5 py-2.5 rounded-full bg-[#0b1c33] text-white text-xs font-bold"
-            >
-              {config.headerCtaText}
-            </button>
+            {config.showHeaderCta && (
+              <button
+                type="button"
+                className="px-5 py-2.5 rounded-full bg-[#0b1c33] text-white text-xs font-bold"
+              >
+                {config.headerCtaText}
+              </button>
+            )}
           </div>
 
           {/* Mock Content Spacer */}
@@ -829,55 +1058,72 @@ export function BrandingHeaderFooterManager() {
           </div>
 
           {/* Mock Footer CTA Band */}
+          {config.showFooterBanner && (
+            <div className="bg-[#0b1c33] text-white p-8 border-b border-white/10">
+              <div className="bg-white/5 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10">
+                <div>
+                  <p className="text-xs font-bold text-cyan-300">{config.footerBannerSubtitle}</p>
+                  <p className="text-xl font-bold mt-1 text-white">{config.footerBannerTitle}</p>
+                </div>
+                <button
+                  type="button"
+                  className="px-6 py-3 bg-white text-[#0b1c33] font-bold text-xs rounded-full hover:bg-cyan-300 transition-colors"
+                >
+                  {config.footerBannerCtaText}
+                </button>
+              </div>
+            </div>
+          )}
+
+          {/* Mock Footer Links & Info */}
           <div className="bg-[#0b1c33] text-white p-8">
-            <div className="bg-white/5 rounded-2xl p-6 flex flex-col md:flex-row md:items-center justify-between gap-4 border border-white/10">
-              <div>
-                <p className="text-xs font-bold text-cyan-300">{config.footerBannerSubtitle}</p>
-                <p className="text-xl font-bold mt-1 text-white">{config.footerBannerTitle}</p>
-              </div>
-              <button
-                type="button"
-                className="px-6 py-3 bg-white text-[#0b1c33] font-bold text-xs rounded-full hover:bg-cyan-300 transition-colors"
-              >
-                {config.footerBannerCtaText}
-              </button>
+            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 text-xs">
+              {config.showFooterBrandCol && (
+                <div>
+                  {/* eslint-disable-next-line @next/next/no-img-element */}
+                  <img
+                    src={config.footerLogoUrl}
+                    alt="Footer Logo"
+                    className="h-10 w-auto object-contain"
+                    onError={(e) => {
+                      (e.target as HTMLImageElement).src = "/brand/medicon-logo-white.svg";
+                    }}
+                  />
+                  <p className="text-white/60 mt-3 leading-relaxed">
+                    {config.footerBlurb}
+                  </p>
+                  {config.showFooterSocials && (
+                    <div className="flex gap-2 mt-4 text-cyan-300 font-bold">
+                      <span>LinkedIn</span> • <span>Instagram</span> • <span>Facebook</span>
+                    </div>
+                  )}
+                </div>
+              )}
+
+              {config.showFooterCorporateOffice && (
+                <div>
+                  <span className="font-bold text-white block mb-2">Corporate Office</span>
+                  <p className="text-white/60 leading-relaxed">{config.corporateOffice}</p>
+                </div>
+              )}
+
+              {config.showFooterSalesSupport && (
+                <div>
+                  <span className="font-bold text-white block mb-2">Direct Contact</span>
+                  <p className="text-white/60 leading-relaxed">
+                    {config.phoneLandline}<br />
+                    {config.phoneMobile}<br />
+                    {config.supportEmail}
+                  </p>
+                </div>
+              )}
             </div>
 
-            {/* Mock Footer Links & Info */}
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-6 pt-8 mt-8 border-t border-white/10 text-xs">
-              <div>
-                {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img
-                  src={config.footerLogoUrl}
-                  alt="Footer Logo"
-                  className="h-10 w-auto object-contain"
-                  onError={(e) => {
-                    (e.target as HTMLImageElement).src = "/brand/medicon-logo-white.svg";
-                  }}
-                />
-                <p className="text-white/60 mt-3 leading-relaxed">
-                  {config.footerBlurb}
-                </p>
+            {config.showFooterBottomBar && (
+              <div className="mt-8 pt-6 border-t border-white/10 text-center text-white/40 text-[11px]">
+                {config.copyrightText}
               </div>
-
-              <div>
-                <span className="font-bold text-white block mb-2">Corporate Office</span>
-                <p className="text-white/60 leading-relaxed">{config.corporateOffice}</p>
-              </div>
-
-              <div>
-                <span className="font-bold text-white block mb-2">Direct Contact</span>
-                <p className="text-white/60 leading-relaxed">
-                  {config.phoneLandline}<br />
-                  {config.phoneMobile}<br />
-                  {config.supportEmail}
-                </p>
-              </div>
-            </div>
-
-            <div className="mt-8 pt-6 border-t border-white/10 text-center text-white/40 text-[11px]">
-              {config.copyrightText}
-            </div>
+            )}
           </div>
         </div>
       )}

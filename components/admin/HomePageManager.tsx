@@ -22,7 +22,7 @@ import Link from "next/link";
 import { PARTNER_LOGOS, PartnerLogo } from "@/lib/partners";
 import { getSiteConfig, saveSiteConfig } from "@/app/actions/siteConfig";
 
-type HomeTab = "hero" | "pillars" | "testimonials" | "founder" | "partners";
+type HomeTab = "sections" | "hero" | "pillars" | "testimonials" | "founder" | "partners";
 
 interface TestimonialItem {
   id: string;
@@ -41,8 +41,18 @@ interface PillarItem {
 }
 
 export function HomePageManager() {
-  const [activeTab, setActiveTab] = useState<HomeTab>("hero");
+  const [activeTab, setActiveTab] = useState<HomeTab>("sections");
   const [saveToast, setSaveToast] = useState(false);
+
+  // Section Visibility Toggles
+  const [showHeroSection, setShowHeroSection] = useState(true);
+  const [showServicesSection, setShowServicesSection] = useState(true);
+  const [showWhatElseSection, setShowWhatElseSection] = useState(true);
+  const [showTestimonialsSection, setShowTestimonialsSection] = useState(true);
+  const [showPillarsSection, setShowPillarsSection] = useState(true);
+  const [showPartnersSection, setShowPartnersSection] = useState(true);
+  const [showFounderSection, setShowFounderSection] = useState(true);
+  const [showNewsSection, setShowNewsSection] = useState(true);
 
   // 1. Hero State
   const [heroEyebrow, setHeroEyebrow] = useState("Hospital claims & operations partner");
@@ -167,6 +177,14 @@ export function HomePageManager() {
           if (config.founderRole) setFounderRole(config.founderRole);
           if (config.founderQuote) setFounderQuote(config.founderQuote);
           if (config.partners) setPartners(config.partners);
+          if (config.showHeroSection !== undefined) setShowHeroSection(config.showHeroSection);
+          if (config.showServicesSection !== undefined) setShowServicesSection(config.showServicesSection);
+          if (config.showWhatElseSection !== undefined) setShowWhatElseSection(config.showWhatElseSection);
+          if (config.showTestimonialsSection !== undefined) setShowTestimonialsSection(config.showTestimonialsSection);
+          if (config.showPillarsSection !== undefined) setShowPillarsSection(config.showPillarsSection);
+          if (config.showPartnersSection !== undefined) setShowPartnersSection(config.showPartnersSection);
+          if (config.showFounderSection !== undefined) setShowFounderSection(config.showFounderSection);
+          if (config.showNewsSection !== undefined) setShowNewsSection(config.showNewsSection);
         }
       } catch (err) {
         console.error("Failed to load home config from MongoDB:", err);
@@ -191,6 +209,14 @@ export function HomePageManager() {
         founderRole,
         founderQuote,
         partners,
+        showHeroSection,
+        showServicesSection,
+        showWhatElseSection,
+        showTestimonialsSection,
+        showPillarsSection,
+        showPartnersSection,
+        showFounderSection,
+        showNewsSection,
       });
     } catch (err) {
       console.error("Failed to save home config to MongoDB:", err);
@@ -282,6 +308,16 @@ export function HomePageManager() {
       {/* Navigation Sub-Tabs */}
       <div className="flex items-center gap-1 bg-white p-1.5 rounded-xl border border-slate-200/80 shadow-2xs overflow-x-auto">
         <button
+          onClick={() => setActiveTab("sections")}
+          className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
+            activeTab === "sections"
+              ? "bg-[#0b1c33] text-white shadow-xs"
+              : "text-slate-600 hover:text-slate-900 hover:bg-slate-100"
+          }`}
+        >
+          Section Visibility (Toggles)
+        </button>
+        <button
           onClick={() => setActiveTab("hero")}
           className={`px-4 py-2 rounded-lg text-xs font-semibold transition-all cursor-pointer whitespace-nowrap ${
             activeTab === "hero"
@@ -332,6 +368,116 @@ export function HomePageManager() {
           Partner Networks ({partners.length})
         </button>
       </div>
+
+      {/* ========================================================================= */}
+      {/* TAB 0: HOMEPAGE SECTION VISIBILITY TOGGLES                              */}
+      {/* ========================================================================= */}
+      {activeTab === "sections" && (
+        <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 sm:p-8 space-y-6">
+          <div className="border-b border-slate-100 pb-4">
+            <h2 className="text-base font-bold text-slate-900">Home Page Section Visibility Toggles</h2>
+            <p className="text-xs text-slate-500 mt-0.5">
+              Enable or disable any section on the home page. When disabled, the section is completely removed from the live website.
+            </p>
+          </div>
+
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {[
+              {
+                label: "1. Hero Headline & Action Band",
+                description: "Primary top hero with healthcare claims value proposition and contact button",
+                checked: showHeroSection,
+                onChange: setShowHeroSection,
+              },
+              {
+                label: "2. Core Services Grid (11 Services)",
+                description: "TPA Desk, Empanelment, Payment Recovery and full solutions cards",
+                checked: showServicesSection,
+                onChange: setShowServicesSection,
+              },
+              {
+                label: "3. 'What Else We Do' Solutions",
+                description: "Clinical audit, hospital transformation, and accreditation overview",
+                checked: showWhatElseSection,
+                onChange: setShowWhatElseSection,
+              },
+              {
+                label: "4. Hospital Testimonials & Reviews",
+                description: "Verified reviews from Medanta, Sarvodaya, Artemis, and partner hospitals",
+                checked: showTestimonialsSection,
+                onChange: setShowTestimonialsSection,
+              },
+              {
+                label: "5. Pillars of Excellence",
+                description: "Medicon's Mission, We Master, and healthcare delivery foundation",
+                checked: showPillarsSection,
+                onChange: setShowPillarsSection,
+              },
+              {
+                label: "6. Hospital Network Partners & Logos",
+                description: "Scrollable marquee of 6,000+ affiliated network hospital logos",
+                checked: showPartnersSection,
+                onChange: setShowPartnersSection,
+              },
+              {
+                label: "7. Founder Message & Profile",
+                description: "Message from Prashant Vashist and corporate leadership commitment",
+                checked: showFounderSection,
+                onChange: setShowFounderSection,
+              },
+              {
+                label: "8. Latest Insights & Healthcare News",
+                description: "Hospital revenue cycle insights and articles from the Medicon desk",
+                checked: showNewsSection,
+                onChange: setShowNewsSection,
+              },
+            ].map((sec) => (
+              <div
+                key={sec.label}
+                className={`p-4 rounded-xl border transition-all flex items-center justify-between gap-4 ${
+                  sec.checked ? "bg-white border-slate-200/90 shadow-2xs" : "bg-slate-50 border-slate-200 opacity-60"
+                }`}
+              >
+                <div className="min-w-0">
+                  <div className="flex items-center gap-2">
+                    <span className="text-xs font-bold text-slate-800">{sec.label}</span>
+                    <span
+                      className={`text-[10px] font-bold px-2 py-0.5 rounded-full ${
+                        sec.checked ? "bg-emerald-100 text-emerald-800" : "bg-slate-200 text-slate-600"
+                      }`}
+                    >
+                      {sec.checked ? "Enabled" : "Disabled"}
+                    </span>
+                  </div>
+                  <p className="text-[11px] text-slate-400 mt-0.5 truncate">{sec.description}</p>
+                </div>
+
+                <label className="relative inline-flex items-center cursor-pointer shrink-0">
+                  <input
+                    type="checkbox"
+                    checked={sec.checked}
+                    onChange={(e) => {
+                      sec.onChange(e.target.checked);
+                    }}
+                    className="sr-only peer"
+                  />
+                  <div className="w-11 h-6 bg-slate-200 peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-slate-300 after:border after:rounded-full after:h-5 after:w-5 after:transition-all peer-checked:bg-cyan-600"></div>
+                </label>
+              </div>
+            ))}
+          </div>
+
+          <div className="flex justify-end pt-3">
+            <button
+              type="button"
+              onClick={triggerSave}
+              className="inline-flex items-center gap-1.5 px-5 py-2.5 bg-cyan-700 hover:bg-cyan-800 text-white rounded-xl text-xs font-semibold shadow-xs transition-colors cursor-pointer"
+            >
+              <Save className="w-3.5 h-3.5" /> Save Section Toggles
+            </button>
+          </div>
+        </div>
+      )}
 
       {/* ========================================================================= */}
       {/* TAB 1: HERO BANNER                                                       */}

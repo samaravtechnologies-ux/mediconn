@@ -26,16 +26,25 @@ export async function generateMetadata(): Promise<Metadata> {
 export default async function Home() {
   const homeConfig = await getSiteConfig("home");
 
+  const showHero = homeConfig?.showHeroSection !== false;
+  const showServices = homeConfig?.showServicesSection !== false;
+  const showWhatElse = homeConfig?.showWhatElseSection !== false;
+  const showTestimonials = homeConfig?.showTestimonialsSection !== false;
+  const showPillars = homeConfig?.showPillarsSection !== false;
+  const showPartners = homeConfig?.showPartnersSection !== false;
+  const showFounder = homeConfig?.showFounderSection !== false;
+  const showNews = homeConfig?.showNewsSection !== false;
+
   return (
     <>
-      <Hero config={homeConfig} />
-      <Services />
-      <WhatElseWeDo />
-      <Testimonials />
-      <Pillars />
-      <Partners />
-      <Founder />
-      <News />
+      {showHero && <Hero config={homeConfig} />}
+      {showServices && <Services />}
+      {showWhatElse && <WhatElseWeDo />}
+      {showTestimonials && <Testimonials />}
+      {showPillars && <Pillars />}
+      {showPartners && <Partners />}
+      {showFounder && <Founder />}
+      {showNews && <News />}
     </>
   );
 }

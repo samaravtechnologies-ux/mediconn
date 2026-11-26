@@ -126,14 +126,21 @@ export default function Header({ config }: { config?: BrandingConfig | null } = 
   };
 
   const showTopbar = config?.topbarEnabled !== false;
+  const showPhone = config?.showTopbarPhone !== false;
+  const showEmail = config?.showTopbarEmail !== false;
+  const showHours = config?.showTopbarHours !== false;
+  const showAdminLink = config?.showTopbarAdminLink !== false;
+  const showLogin = config?.showHospitalLogin !== false && config?.showTopbarLogin !== false;
+  const showHeaderCta = config?.showHeaderCta !== false;
+
   const phoneLandline = config?.phoneLandline || "(011) 45038610";
   const phoneMobile = config?.phoneMobile || "+91-7777000560";
   const supportEmail = config?.supportEmail || "corpoffice@medicongroupindia.com";
+  const workingHours = config?.workingHours || "Mon - Sat: 9:30 AM - 6:30 PM";
   const headerLogo = config?.headerLogoUrl || "/brand/medicon-logo.png";
   const headerLogoAlt = config?.headerLogoAlt || "Medicon Group";
   const headerCtaText = config?.headerCtaText || "Get in touch";
   const headerCtaLink = config?.headerCtaLink || "/contact-2/";
-  const showLogin = config?.showHospitalLogin !== false;
 
   return (
     <header className="sticky top-0 z-40 border-b border-border bg-background/90 backdrop-blur-md">
@@ -141,28 +148,39 @@ export default function Header({ config }: { config?: BrandingConfig | null } = 
         <div className="bg-ink text-white">
           <div className="mx-auto flex max-w-350 items-center justify-between gap-4 px-5 py-2 text-xs sm:px-8">
             <div className="flex items-center gap-5">
-              <a
-                href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
-                className="flex items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Phone aria-hidden="true" className="size-3.5" />
-                {phoneMobile}
-              </a>
-              <a
-                href={`mailto:${supportEmail}`}
-                className="hidden items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
-              >
-                <Mail aria-hidden="true" className="size-3.5" />
-                {supportEmail}
-              </a>
+              {showPhone && (
+                <a
+                  href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
+                  className="flex items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Phone aria-hidden="true" className="size-3.5" />
+                  {phoneMobile}
+                </a>
+              )}
+              {showEmail && (
+                <a
+                  href={`mailto:${supportEmail}`}
+                  className="hidden items-center gap-1.5 text-white/80 transition-colors duration-150 hover:text-white focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white sm:flex"
+                >
+                  <Mail aria-hidden="true" className="size-3.5" />
+                  {supportEmail}
+                </a>
+              )}
             </div>
             <div className="flex items-center gap-4">
-              <Link
-                href="/admin"
-                className="hidden sm:flex items-center gap-1.5 font-medium text-slate-300 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-xs"
-              >
-                Admin Panel
-              </Link>
+              {showHours && (
+                <span className="text-white/60 hidden md:inline text-xs">
+                  {workingHours}
+                </span>
+              )}
+              {showAdminLink && (
+                <Link
+                  href="/admin"
+                  className="hidden sm:flex items-center gap-1.5 font-medium text-slate-300 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white text-xs"
+                >
+                  Admin Panel
+                </Link>
+              )}
               {showLogin && (
                 <Link
                   href="/login"
@@ -221,12 +239,14 @@ export default function Header({ config }: { config?: BrandingConfig | null } = 
         </nav>
 
         <div className="flex items-center gap-2">
-          <Link
-            href={headerCtaLink}
-            className="hidden rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring sm:block"
-          >
-            {headerCtaText}
-          </Link>
+          {showHeaderCta && (
+            <Link
+              href={headerCtaLink}
+              className="hidden rounded-full bg-ink px-6 py-3 text-sm font-bold text-white transition-colors duration-200 hover:bg-accent focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-ring sm:block"
+            >
+              {headerCtaText}
+            </Link>
+          )}
           <button
             type="button"
             className="flex size-11 cursor-pointer items-center justify-center rounded-full border border-border-strong text-ink transition-colors duration-150 hover:border-accent hover:text-accent focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-ring lg:hidden"

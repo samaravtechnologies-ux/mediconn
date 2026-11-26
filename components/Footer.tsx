@@ -46,6 +46,14 @@ const SOCIALS = [
 ];
 
 export default function Footer({ config }: { config?: BrandingConfig | null } = {}) {
+  const showBanner = config?.showFooterBanner !== false;
+  const showBrandCol = config?.showFooterBrandCol !== false;
+  const showRegOffice = config?.showFooterRegisteredOffice !== false;
+  const showCorpOffice = config?.showFooterCorporateOffice !== false;
+  const showSupport = config?.showFooterSalesSupport !== false;
+  const showSocials = config?.showFooterSocials !== false;
+  const showBottomBar = config?.showFooterBottomBar !== false;
+
   const bannerSubtitle = config?.footerBannerSubtitle || "Start a conversation";
   const bannerTitle = config?.footerBannerTitle || "We are optimists who love to work together.";
   const bannerCtaText = config?.footerBannerCtaText || "Contact Medicon";
@@ -60,110 +68,123 @@ export default function Footer({ config }: { config?: BrandingConfig | null } = 
 
   return (
     <footer className="bg-ink text-white">
-      <div className="mx-auto max-w-350 px-5 pt-16 sm:px-8 lg:pt-20">
-        <div className="grid gap-8 rounded-[var(--radius-card)] bg-white/5 p-9 sm:p-12 md:grid-cols-[1fr_auto] md:items-end">
-          <div>
-            <p className="text-[13px] font-bold text-cyan-300">{bannerSubtitle}</p>
-            <p className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
-              {bannerTitle}
-            </p>
+      {showBanner && (
+        <div className="mx-auto max-w-350 px-5 pt-16 sm:px-8 lg:pt-20">
+          <div className="grid gap-8 rounded-[var(--radius-card)] bg-white/5 p-9 sm:p-12 md:grid-cols-[1fr_auto] md:items-end">
+            <div>
+              <p className="text-[13px] font-bold text-cyan-300">{bannerSubtitle}</p>
+              <p className="font-display mt-4 max-w-3xl text-4xl font-semibold leading-tight sm:text-5xl">
+                {bannerTitle}
+              </p>
+            </div>
+            <Link
+              href={bannerCtaLink}
+              className="justify-self-start rounded-full bg-white px-7 py-4 text-sm font-bold text-ink transition-colors duration-200 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:justify-self-end"
+            >
+              {bannerCtaText}
+            </Link>
           </div>
-          <Link
-            href={bannerCtaLink}
-            className="justify-self-start rounded-full bg-white px-7 py-4 text-sm font-bold text-ink transition-colors duration-200 hover:bg-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white md:justify-self-end"
-          >
-            {bannerCtaText}
-          </Link>
         </div>
-      </div>
+      )}
 
       <div className="mx-auto grid max-w-350 gap-12 px-5 py-16 sm:px-8 md:grid-cols-2 lg:grid-cols-4">
-        <div>
-          <Link
-            href="/"
-            aria-label="Medicon Group — home"
-            className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
-          >
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img
-              src={footerLogo}
-              alt="Medicon Group"
-              className="h-13 w-auto object-contain max-h-16"
-            />
-          </Link>
-          <p className="mt-5 text-sm leading-7 text-white/70">
-            {footerBlurb}
-          </p>
-          <ul className="mt-6 flex gap-3">
-            {SOCIALS.map(({ label, href, Icon }) => (
-              <li key={label}>
+        {showBrandCol && (
+          <div>
+            <Link
+              href="/"
+              aria-label="Medicon Group — home"
+              className="inline-flex items-center rounded-lg focus-visible:outline-2 focus-visible:outline-offset-3 focus-visible:outline-white"
+            >
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img
+                src={footerLogo}
+                alt="Medicon Group"
+                className="h-13 w-auto object-contain max-h-16"
+              />
+            </Link>
+            <p className="mt-5 text-sm leading-7 text-white/70">
+              {footerBlurb}
+            </p>
+            {showSocials && (
+              <ul className="mt-6 flex gap-3">
+                {SOCIALS.map(({ label, href, Icon }) => (
+                  <li key={label}>
+                    <a
+                      href={href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label={label}
+                      className="flex size-11 items-center justify-center rounded-full border border-white/20 text-white/75 transition-colors duration-200 hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                    >
+                      <Icon className="size-5" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            )}
+          </div>
+        )}
+
+        {showRegOffice && (
+          <div>
+            <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
+              <MapPin aria-hidden="true" className="size-4" />
+              Registered Office
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
+              {registeredOffice}
+            </p>
+          </div>
+        )}
+
+        {showCorpOffice && (
+          <div>
+            <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
+              <Building2 aria-hidden="true" className="size-4" />
+              Corporate Office
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
+              {corporateOffice}
+            </p>
+          </div>
+        )}
+
+        {showSupport && (
+          <div>
+            <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
+              <Mail aria-hidden="true" className="size-4" />
+              Sales and Support
+            </h2>
+            <p className="mt-4 text-sm leading-7 text-white/70">
+              Interested in our solutions? Contact our sales representatives.
+            </p>
+            <ul className="mt-4 space-y-2.5 text-sm">
+              <li>
                 <a
-                  href={href}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={label}
-                  className="flex size-11 items-center justify-center rounded-full border border-white/20 text-white/75 transition-colors duration-200 hover:border-cyan-300 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                  href={`mailto:${supportEmail}`}
+                  className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-cyan-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
                 >
-                  <Icon className="size-5" />
+                  {supportEmail}
                 </a>
               </li>
-            ))}
-          </ul>
-        </div>
-
-        <div>
-          <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
-            <MapPin aria-hidden="true" className="size-4" />
-            Registered Office
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
-            {registeredOffice}
-          </p>
-        </div>
-
-        <div>
-          <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
-            <Building2 aria-hidden="true" className="size-4" />
-            Corporate Office
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70 whitespace-pre-line">
-            {corporateOffice}
-          </p>
-        </div>
-
-        <div>
-          <h2 className="flex items-center gap-2 text-[13px] font-bold text-cyan-300">
-            <Mail aria-hidden="true" className="size-4" />
-            Sales and Support
-          </h2>
-          <p className="mt-4 text-sm leading-7 text-white/70">
-            Interested in our solutions? Contact our sales representatives.
-          </p>
-          <ul className="mt-4 space-y-2.5 text-sm">
-            <li>
-              <a
-                href={`mailto:${supportEmail}`}
-                className="text-white/90 underline-offset-4 transition-colors duration-150 hover:text-cyan-300 hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                {supportEmail}
-              </a>
-            </li>
-            <li>
-              <a
-                href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
-                className="flex items-center gap-1.5 text-white/90 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
-              >
-                <Phone aria-hidden="true" className="size-4" />
-                {phoneMobile}
-              </a>
-            </li>
-          </ul>
-        </div>
+              <li>
+                <a
+                  href={`tel:${phoneMobile.replace(/[^0-9+]/g, "")}`}
+                  className="flex items-center gap-1.5 text-white/90 transition-colors duration-150 hover:text-cyan-300 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-white"
+                >
+                  <Phone aria-hidden="true" className="size-4" />
+                  {phoneMobile}
+                </a>
+              </li>
+            </ul>
+          </div>
+        )}
       </div>
 
-      <div className="border-t border-white/10">
-        <div className="mx-auto flex max-w-350 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/55 sm:flex-row sm:px-8">
-          <p>{copyright}</p>
+      {showBottomBar && (
+        <div className="border-t border-white/10">
+          <div className="mx-auto flex max-w-350 flex-col items-center justify-between gap-3 px-5 py-6 text-xs text-white/55 sm:flex-row sm:px-8">
+            <p>{copyright}</p>
           <ul className="flex gap-6">
             <li>
               <Link
@@ -192,6 +213,7 @@ export default function Footer({ config }: { config?: BrandingConfig | null } = 
           </ul>
         </div>
       </div>
+      )}
     </footer>
   );
 }
