@@ -3,8 +3,7 @@
 import { useState, useEffect } from "react";
 import Link from "next/link";
 import { 
-  Bell, 
-  Menu, 
+  Menu,
   X, 
   Search, 
   ExternalLink, 
@@ -270,13 +269,6 @@ export function AdminPanelLayout() {
             >
               <Plus className="w-3.5 h-3.5" /> New Service
             </button>
-
-            <div className="relative">
-              <span className="w-2 h-2 rounded-full bg-cyan-500 absolute -top-0.5 -right-0.5 animate-pulse"></span>
-              <div className="w-8 h-8 rounded-full bg-slate-100 hover:bg-slate-200 text-slate-700 flex items-center justify-center cursor-pointer transition-colors">
-                <Bell className="w-4 h-4" />
-              </div>
-            </div>
           </div>
         </header>
 

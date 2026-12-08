@@ -224,13 +224,6 @@ export function AdminSidebar({
                     </div>
 
                     <div className="flex items-center gap-1.5">
-                      {item.badge && (
-                        <span
-                          className={`text-[9px] font-semibold px-2 py-0.5 rounded-full ${item.badgeColor || "bg-slate-800 text-slate-300"}`}
-                        >
-                          {item.badge}
-                        </span>
-                      )}
                       {isActive && <ChevronRight className="w-3.5 h-3.5 text-cyan-400" />}
                     </div>
                   </button>
