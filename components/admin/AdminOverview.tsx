@@ -8,6 +8,14 @@ import {
   Scale,
   Award,
   Briefcase,
+  Home,
+  Layers,
+  Users,
+  BookOpen,
+  HelpCircle,
+  MapPin,
+  FileCode2,
+  Palette,
 } from "lucide-react";
 import { ServicePageItem, HospitalInquiry } from "@/lib/service-data";
 import { AdminView } from "./AdminSidebar";
@@ -52,7 +60,81 @@ const OFFERINGS = [
   },
 ];
 
-export function AdminOverview({ onNavigateToServices, onAddNewService }: AdminOverviewProps) {
+const MANAGERS: {
+  id: AdminView;
+  title: string;
+  desc: string;
+  icon: typeof Home;
+  badge: string;
+  color: string;
+}[] = [
+  {
+    id: "home",
+    title: "Home Page CMS",
+    desc: "Hero, Value Pillars, Hospital Reviews & Partner Carousel",
+    icon: Home,
+    badge: "Core Page",
+    color: "border-blue-200 hover:border-blue-400 bg-blue-50/20",
+  },
+  {
+    id: "services",
+    title: "Services & Solutions",
+    desc: "Hospital Operations & Consultation service pages",
+    icon: Layers,
+    badge: "Services",
+    color: "border-cyan-200 hover:border-cyan-400 bg-cyan-50/20",
+  },
+  {
+    id: "about",
+    title: "About Medicon",
+    desc: "Story, National Reach, Metrics & Board of Directors",
+    icon: Users,
+    badge: "Corporate",
+    color: "border-indigo-200 hover:border-indigo-400 bg-indigo-50/20",
+  },
+  {
+    id: "blog",
+    title: "Blog & Insights CMS",
+    desc: "Healthcare guides and insight articles",
+    icon: BookOpen,
+    badge: "Articles",
+    color: "border-emerald-200 hover:border-emerald-400 bg-emerald-50/20",
+  },
+  {
+    id: "faq",
+    title: "FAQ Knowledge Base",
+    desc: "TPA, Recovery & Empanelment Answers",
+    icon: HelpCircle,
+    badge: "FAQs",
+    color: "border-amber-200 hover:border-amber-400 bg-amber-50/20",
+  },
+  {
+    id: "contact",
+    title: "Contact & Offices",
+    desc: "Office locations, helpline desks & contact form messages",
+    icon: MapPin,
+    badge: "Contact",
+    color: "border-purple-200 hover:border-purple-400 bg-purple-50/20",
+  },
+  {
+    id: "seo",
+    title: "SEO & Meta Tags",
+    desc: "Page titles, meta descriptions, keywords & schema",
+    icon: FileCode2,
+    badge: "SEO",
+    color: "border-sky-200 hover:border-sky-400 bg-sky-50/20",
+  },
+  {
+    id: "branding",
+    title: "Logo, Header & Footer",
+    desc: "Logo, favicon, navigation and footer content",
+    icon: Palette,
+    badge: "Brand",
+    color: "border-rose-200 hover:border-rose-400 bg-rose-50/20",
+  },
+];
+
+export function AdminOverview({ onNavigateToServices, onAddNewService, onSelectView }: AdminOverviewProps) {
   return (
     <div className="space-y-6">
       {/* Welcome Banner */}
@@ -110,6 +192,47 @@ export function AdminOverview({ onNavigateToServices, onAddNewService }: AdminOv
 
                 <div className="mt-3 pt-2 flex items-center justify-between text-xs font-semibold text-cyan-700 group-hover:text-cyan-800">
                   <span>Manage</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
+                </div>
+              </div>
+            );
+          })}
+        </div>
+      </div>
+
+      {/* Website Page Managers */}
+      <div className="bg-white rounded-2xl border border-slate-200/80 shadow-xs p-6 space-y-4">
+        <div className="border-b border-slate-100 pb-3">
+          <h3 className="font-bold text-base text-slate-900">Website Page Managers</h3>
+          <p className="text-xs text-slate-500">Jump directly to manage any page of the Medicon Group platform</p>
+        </div>
+
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+          {MANAGERS.map((page) => {
+            const Icon = page.icon;
+            return (
+              <div
+                key={page.id}
+                onClick={() => onSelectView?.(page.id)}
+                className={`p-4 rounded-xl border ${page.color} transition-all cursor-pointer flex flex-col justify-between group hover:shadow-sm`}
+              >
+                <div>
+                  <div className="flex items-center justify-between mb-2">
+                    <div className="w-8 h-8 rounded-lg bg-white shadow-xs flex items-center justify-center text-slate-700 group-hover:text-cyan-700 transition-colors">
+                      <Icon className="w-4 h-4" />
+                    </div>
+                    <span className="text-[10px] font-bold text-slate-600 bg-white px-2 py-0.5 rounded-full border border-slate-200">
+                      {page.badge}
+                    </span>
+                  </div>
+                  <h4 className="text-sm font-bold text-slate-900 group-hover:text-cyan-700 transition-colors">
+                    {page.title}
+                  </h4>
+                  <p className="text-xs text-slate-500 mt-1 leading-relaxed">{page.desc}</p>
+                </div>
+
+                <div className="mt-3 pt-2 flex items-center justify-between text-xs font-semibold text-cyan-700 group-hover:text-cyan-800">
+                  <span>Open Manager</span>
                   <ArrowUpRight className="w-3.5 h-3.5 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
                 </div>
               </div>
