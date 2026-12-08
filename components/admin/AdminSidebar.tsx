@@ -73,13 +73,14 @@ export function AdminSidebar({
           icon: LayoutDashboard,
           badge: null,
         },
-        {
-          id: "inquiries",
-          label: "Hospital Inquiries",
-          icon: Inbox,
-          badge: `${inquiriesCount} New`,
-          badgeColor: "bg-amber-100 text-amber-800",
-        },
+        // Hospital Inquiries hidden for now: no public form writes to this data yet.
+        // {
+        //   id: "inquiries",
+        //   label: "Hospital Inquiries",
+        //   icon: Inbox,
+        //   badge: `${inquiriesCount} New`,
+        //   badgeColor: "bg-amber-100 text-amber-800",
+        // },
       ],
     },
     {
